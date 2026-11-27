@@ -259,4 +259,234 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get close => 'അടയ്ക്കുക';
+
+  @override
+  String get themePreset => 'തീം ശൈലി';
+
+  @override
+  String get hideFinancialAmounts => 'തുകകൾ മറയ്ക്കുക';
+
+  @override
+  String get clearAllLocalData => 'എല്ലാ ലോക്കൽ ഡാറ്റയും മായ്ക്കുക';
+
+  @override
+  String get clearAllLocalDataSubtitle =>
+      'എല്ലാ ഉപഭോക്താക്കളും കണക്കുകളും പേയ്‌മെന്റുകളും മായ്ക്കുക';
+
+  @override
+  String get clearAllDialogTitle => 'എല്ലാ ലോക്കൽ ഡാറ്റയും മായ്ക്കണോ?';
+
+  @override
+  String get clearAllDialogBody =>
+      'ഈ ഉപകരണത്തിലെ എല്ലാ ഉപഭോക്താക്കളും കണക്കുകളും പേയ്‌മെന്റുകളും സ്ഥിരമായി മായ്ക്കപ്പെടും.';
+
+  @override
+  String get deleteAll => 'എല്ലാം മായ്ക്കുക';
+
+  @override
+  String get allLocalDataCleared => 'എല്ലാ ലോക്കൽ ഡാറ്റയും മായ്ച്ചു.';
+
+  @override
+  String get restore => 'പുനഃസ്ഥാപിക്കുക';
+
+  @override
+  String get backupCopiedShared => 'ബാക്കപ്പ് JSON പകർത്തി പങ്കിട്ടു.';
+
+  @override
+  String get invalidBackupJson => 'അസാധുവായ ബാക്കപ്പ് JSON ഫോർമാറ്റ്.';
+
+  @override
+  String restoredCountMessage(int customers, int entries) {
+    return '$customers ഉപഭോക്താക്കളും $entries കണക്കുകളും പുനഃസ്ഥാപിച്ചു.';
+  }
+
+  @override
+  String get incorrectPin => 'തെറ്റായ പിൻ';
+
+  @override
+  String get offlineStatus => 'ഓഫ്‌ലൈൻ';
+
+  @override
+  String get recentCustomers => 'സമീപകാല ഉപഭോക്താക്കൾ';
+
+  @override
+  String get upcomingReminders => 'വരാനിരിക്കുന്ന ഓർമ്മപ്പെടുത്തലുകൾ';
+
+  @override
+  String get givenLabel => 'നൽകിയത്';
+
+  @override
+  String get takenLabel => 'വാങ്ങിയത്';
+
+  @override
+  String get activeLabel => 'സജീവം';
+
+  @override
+  String get settledLabel => 'തീർപ്പാക്കി';
+
+  @override
+  String get overdueLabel => 'കാലാവധി കഴിഞ്ഞു';
+
+  @override
+  String get dueSoonLabel => 'ഉടൻ';
+
+  @override
+  String get deleteLabel => 'മായ്ക്കുക';
+
+  @override
+  String get shareLabel => 'പങ്കിടുക';
+
+  @override
+  String get doneLabel => 'പൂർത്തിയായി';
+
+  @override
+  String get backLabel => 'പിന്നോട്ട്';
+
+  @override
+  String get calculationSaved => 'കണക്ക് സംരക്ഷിച്ചു.';
+
+  @override
+  String get noSavedCalculations => 'ഇതുവരെ സംരക്ഷിച്ച കണക്കുകളില്ല.';
+
+  @override
+  String get calculationTitleHint => 'ശീർഷകം (ഉദാ. പ്ലോട്ട് അഡ്വാൻസ്)';
+
+  @override
+  String get entriesTab => 'കണക്കുകൾ';
+
+  @override
+  String get customersTab => 'ഉപഭോക്താക്കൾ';
+
+  @override
+  String get addEntry => 'കണക്ക് ചേർക്കുക';
+
+  @override
+  String get addCustomer => 'ഉപഭോക്താവിനെ ചേർക്കുക';
+
+  @override
+  String get searchHint => 'ഉപഭോക്താവ്, ഫോൺ അല്ലെങ്കിൽ കുറിപ്പ് തിരയുക...';
+
+  @override
+  String get newCustomerTitle => 'പുതിയ ഉപഭോക്താവ്';
+
+  @override
+  String get editCustomerTitle => 'ഉപഭോക്താവിനെ തിരുത്തുക';
+
+  @override
+  String get fullNameRequired => 'പൂർണ്ണ നാമം *';
+
+  @override
+  String get phoneNumberLabel => 'ഫോൺ നമ്പർ';
+
+  @override
+  String get addressLabel => 'വിലാസം';
+
+  @override
+  String get notesOptionalLabel => 'കുറിപ്പുകൾ (ഐച്ഛികം)';
+
+  @override
+  String get newLedgerEntryTitle => 'പുതിയ കണക്ക്';
+
+  @override
+  String get customerLabel => 'ഉപഭോക്താവ്';
+
+  @override
+  String get ledgerBookLabel => 'കണക്ക് പുസ്തകം (ഉദാ. വ്യക്തിഗതം, ബിസിനസ്സ്)';
+
+  @override
+  String get viewAndSettle => 'കാണുക & തീർപ്പാക്കുക';
+
+  @override
+  String get deleteEntryTitle => 'കണക്ക് മായ്ക്കണോ?';
+
+  @override
+  String get deleteEntryBody =>
+      'ഈ കണക്കും അതിലെ എല്ലാ പേയ്‌മെന്റുകളും മായ്ക്കപ്പെടും.';
+
+  @override
+  String get deleteCustomerTitle => 'ഉപഭോക്താവിനെ മായ്ക്കണോ?';
+
+  @override
+  String deleteCustomerBody(String name) {
+    return '$name നെ മായ്ക്കണമെന്ന് ഉറപ്പാണോ?';
+  }
+
+  @override
+  String get cannotDeleteCustomerWithEntries =>
+      'കണക്കുകളുള്ള ഉപഭോക്താവിനെ മായ്ക്കാനാവില്ല.';
+
+  @override
+  String get partialPayment => 'ഭാഗിക പേയ്‌മെന്റ്';
+
+  @override
+  String get fullSettle => 'പൂർണ്ണ തീർപ്പാക്കൽ';
+
+  @override
+  String get recordPaymentTitle => 'പേയ്‌മെന്റ് രേഖപ്പെടുത്തുക';
+
+  @override
+  String get reviewConfirmPaymentTitle => 'പേയ്‌മെന്റ് പരിശോധിച്ച് ഉറപ്പിക്കുക';
+
+  @override
+  String get paymentAmountLabel => 'തുക (₹)';
+
+  @override
+  String get paymentMethodLabel => 'രീതി';
+
+  @override
+  String get methodCash => 'പണം';
+
+  @override
+  String get methodUpi => 'യുപിഐ (UPI)';
+
+  @override
+  String get methodBankTransfer => 'ബാങ്ക് ട്രാൻസ്ഫർ';
+
+  @override
+  String get allocationRuleLabel => 'വിഭജന നിയമം';
+
+  @override
+  String get ruleInterestFirst => 'ആദ്യം പലിശ';
+
+  @override
+  String get rulePrincipalFirst => 'ആദ്യം മുതൽ';
+
+  @override
+  String get ruleProportional => 'ആനുപാതികം';
+
+  @override
+  String get confirmPayment => 'പേയ്‌മെന്റ് ഉറപ്പിക്കുക';
+
+  @override
+  String get reviewLabel => 'പരിശോധിക്കുക';
+
+  @override
+  String get paymentRecordedTitle => 'പേയ്‌മെന്റ് രേഖപ്പെടുത്തി';
+
+  @override
+  String get shareReceipt => 'രസീത് പങ്കിടുക';
+
+  @override
+  String get noPaymentsYet => 'ഇതുവരെ പേയ്‌മെന്റുകളൊന്നുമില്ല.';
+
+  @override
+  String get deletePaymentTitle => 'പേയ്‌മെന്റ് മായ്ക്കണോ?';
+
+  @override
+  String get csvCopiedShared => 'CSV പകർത്തി പങ്കിട്ടു.';
+
+  @override
+  String get generatePdf => 'PDF ഉണ്ടാക്കുക';
+
+  @override
+  String get lenderNameLabel => 'വായ്പ നൽകുന്നയാളുടെ പേര്';
+
+  @override
+  String get borrowerNameLabel => 'വായ്പ വാങ്ങുന്നയാളുടെ പേര്';
+
+  @override
+  String get interestTermsLabel => 'പലിശ വ്യവസ്ഥകൾ';
+
+  @override
+  String get repaymentTermsLabel => 'തിരിച്ചടവ് വ്യവസ്ഥകൾ';
 }

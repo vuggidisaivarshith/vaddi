@@ -262,4 +262,235 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get close => 'మూసివేయండి';
+
+  @override
+  String get themePreset => 'థీమ్ శైలి';
+
+  @override
+  String get hideFinancialAmounts => 'డబ్బు మొత్తాలను దాచు';
+
+  @override
+  String get clearAllLocalData => 'మొత్తం లోకల్ డేటాను తొలగించండి';
+
+  @override
+  String get clearAllLocalDataSubtitle =>
+      'కస్టమర్లు, ఖాతాలు, చెల్లింపులు, లాగ్స్ మరియు సేవ్ చేసిన లెక్కలను తొలగించండి';
+
+  @override
+  String get clearAllDialogTitle => 'మొత్తం లోకల్ డేటాను తొలగించాలా?';
+
+  @override
+  String get clearAllDialogBody =>
+      'ఈ పరికరంలోని కస్టమర్లు, ఖాతా వివరాలు, చెల్లింపులు మరియు సేవ్ చేసిన లెక్కలన్నీ శాశ్వతంగా తొలగించబడతాయి.';
+
+  @override
+  String get deleteAll => 'అన్నీ తొలగించు';
+
+  @override
+  String get allLocalDataCleared => 'లోకల్ ఖాతా డేటా అంతా తొలగించబడింది.';
+
+  @override
+  String get restore => 'పునరుద్ధరించు';
+
+  @override
+  String get backupCopiedShared => 'బ్యాకప్ JSON కాపీ & షేర్ చేయబడింది.';
+
+  @override
+  String get invalidBackupJson => 'సరైన బ్యాకప్ JSON ఫార్మాట్ కాదు.';
+
+  @override
+  String restoredCountMessage(int customers, int entries) {
+    return '$customers మంది కస్టమర్లు మరియు $entries ఖాతాలు పునరుద్ధరించబడ్డాయి.';
+  }
+
+  @override
+  String get incorrectPin => 'తప్పు పిన్';
+
+  @override
+  String get offlineStatus => 'ఆఫ్‌లైన్';
+
+  @override
+  String get recentCustomers => 'ఇటీవలి కస్టమర్లు';
+
+  @override
+  String get upcomingReminders => 'రాబోయే గడువులు';
+
+  @override
+  String get givenLabel => 'ఇచ్చినది';
+
+  @override
+  String get takenLabel => 'తీసుకున్నది';
+
+  @override
+  String get activeLabel => 'నడుస్తున్నది';
+
+  @override
+  String get settledLabel => 'సెటిల్ అయింది';
+
+  @override
+  String get overdueLabel => 'గడువు దాటింది';
+
+  @override
+  String get dueSoonLabel => 'త్వరలో గడువు';
+
+  @override
+  String get deleteLabel => 'తొలగించు';
+
+  @override
+  String get shareLabel => 'షేర్';
+
+  @override
+  String get doneLabel => 'పూర్తయింది';
+
+  @override
+  String get backLabel => 'వెనుకకు';
+
+  @override
+  String get calculationSaved => 'లెక్క సేవ్ చేయబడింది.';
+
+  @override
+  String get noSavedCalculations => 'ఇంకా సేవ్ చేసిన లెక్కలు లేవు.';
+
+  @override
+  String get calculationTitleHint => 'శీర్షిక (ఉదా. ప్లాట్ అడ్వాన్స్)';
+
+  @override
+  String get entriesTab => 'ఖాతాలు';
+
+  @override
+  String get customersTab => 'కస్టమర్లు';
+
+  @override
+  String get addEntry => 'ఖాతా చేర్చు';
+
+  @override
+  String get addCustomer => 'కస్టమర్ చేర్చు';
+
+  @override
+  String get searchHint => 'కస్టమర్ పేరు, ఫోన్ లేదా నోట్స్ వెతకండి...';
+
+  @override
+  String get newCustomerTitle => 'కొత్త కస్టమర్';
+
+  @override
+  String get editCustomerTitle => 'కస్టమర్ మార్పు';
+
+  @override
+  String get fullNameRequired => 'పూర్తి పేరు *';
+
+  @override
+  String get phoneNumberLabel => 'ఫోన్ నంబర్';
+
+  @override
+  String get addressLabel => 'చిరునామా';
+
+  @override
+  String get notesOptionalLabel => 'నోట్స్ (ఐచ్ఛికం)';
+
+  @override
+  String get newLedgerEntryTitle => 'కొత్త ఖాతా నమోదు';
+
+  @override
+  String get customerLabel => 'కస్టమర్';
+
+  @override
+  String get ledgerBookLabel => 'ఖాతా పుస్తకం (ఉదా. వ్యక్తిగతం, వ్యాపారం)';
+
+  @override
+  String get viewAndSettle => 'వివరాలు & సెటిల్‌మెంట్';
+
+  @override
+  String get deleteEntryTitle => 'ఖాతాను తొలగించాలా?';
+
+  @override
+  String get deleteEntryBody =>
+      'ఈ ఖాతా మరియు దీనిలోని చెల్లింపులన్నీ తొలగించబడతాయి.';
+
+  @override
+  String get deleteCustomerTitle => 'కస్టమర్‌ను తొలగించాలా?';
+
+  @override
+  String deleteCustomerBody(String name) {
+    return 'మీరు $name ను తొలగించాలనుకుంటున్నారా?';
+  }
+
+  @override
+  String get cannotDeleteCustomerWithEntries =>
+      'ఖాతాలు ఉన్న కస్టమర్‌ను తొలగించలేము.';
+
+  @override
+  String get partialPayment => 'పాక్షిక చెల్లింపు';
+
+  @override
+  String get fullSettle => 'పూర్తి సెటిల్‌మెంట్';
+
+  @override
+  String get recordPaymentTitle => 'చెల్లింపు నమోదు';
+
+  @override
+  String get reviewConfirmPaymentTitle =>
+      'చెల్లింపును పరిశీలించి నిర్ధారించండి';
+
+  @override
+  String get paymentAmountLabel => 'చెల్లింపు మొత్తం (₹)';
+
+  @override
+  String get paymentMethodLabel => 'చెల్లింపు విధానం';
+
+  @override
+  String get methodCash => 'నగదు';
+
+  @override
+  String get methodUpi => 'యూపీఐ (UPI)';
+
+  @override
+  String get methodBankTransfer => 'బ్యాంక్ బదిలీ';
+
+  @override
+  String get allocationRuleLabel => 'మొత్తం జమ విధానం';
+
+  @override
+  String get ruleInterestFirst => 'ముందు వడ్డీకి';
+
+  @override
+  String get rulePrincipalFirst => 'ముందు అసలుకు';
+
+  @override
+  String get ruleProportional => 'సమాన నిష్పత్తిలో';
+
+  @override
+  String get confirmPayment => 'చెల్లింపు నిర్ధారించు';
+
+  @override
+  String get reviewLabel => 'పరిశీలించు';
+
+  @override
+  String get paymentRecordedTitle => 'చెల్లింపు నమోదైంది';
+
+  @override
+  String get shareReceipt => 'రసీదు షేర్ చేయండి';
+
+  @override
+  String get noPaymentsYet => 'ఇంకా ఎటువంటి చెల్లింపులు నమోదు కాలేదు.';
+
+  @override
+  String get deletePaymentTitle => 'చెల్లింపును తొలగించాలా?';
+
+  @override
+  String get csvCopiedShared => 'CSV కాపీ & షేర్ చేయబడింది.';
+
+  @override
+  String get generatePdf => 'PDF తయారుచేయి';
+
+  @override
+  String get lenderNameLabel => 'అప్పు ఇచ్చిన వారి పేరు';
+
+  @override
+  String get borrowerNameLabel => 'అప్పు తీసుకున్న వారి పేరు';
+
+  @override
+  String get interestTermsLabel => 'వడ్డీ నిబంధనలు';
+
+  @override
+  String get repaymentTermsLabel => 'తిరిగి చెల్లింపు నిబంధనలు';
 }

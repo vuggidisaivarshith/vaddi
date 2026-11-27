@@ -261,4 +261,234 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get themePreset => 'Theme Preset';
+
+  @override
+  String get hideFinancialAmounts => 'Hide Financial Amounts';
+
+  @override
+  String get clearAllLocalData => 'Clear All Local Data';
+
+  @override
+  String get clearAllLocalDataSubtitle =>
+      'Delete all customers, entries, payments, logs, and saved calculations';
+
+  @override
+  String get clearAllDialogTitle => 'Clear All Local Data?';
+
+  @override
+  String get clearAllDialogBody =>
+      'This will permanently delete all customers, ledger entries, payments, audit logs, and saved calculations from this device.';
+
+  @override
+  String get deleteAll => 'Delete All';
+
+  @override
+  String get allLocalDataCleared => 'All local ledger data cleared.';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get backupCopiedShared => 'Backup JSON copied & shared.';
+
+  @override
+  String get invalidBackupJson => 'Invalid backup JSON format.';
+
+  @override
+  String restoredCountMessage(int customers, int entries) {
+    return 'Restored $customers customers and $entries entries.';
+  }
+
+  @override
+  String get incorrectPin => 'Incorrect PIN';
+
+  @override
+  String get offlineStatus => 'Offline';
+
+  @override
+  String get recentCustomers => 'Recent Customers';
+
+  @override
+  String get upcomingReminders => 'Upcoming Reminders';
+
+  @override
+  String get givenLabel => 'Given';
+
+  @override
+  String get takenLabel => 'Taken';
+
+  @override
+  String get activeLabel => 'Active';
+
+  @override
+  String get settledLabel => 'Settled';
+
+  @override
+  String get overdueLabel => 'Overdue';
+
+  @override
+  String get dueSoonLabel => 'Due Soon';
+
+  @override
+  String get deleteLabel => 'Delete';
+
+  @override
+  String get shareLabel => 'Share';
+
+  @override
+  String get doneLabel => 'Done';
+
+  @override
+  String get backLabel => 'Back';
+
+  @override
+  String get calculationSaved => 'Calculation saved.';
+
+  @override
+  String get noSavedCalculations => 'No saved calculations yet.';
+
+  @override
+  String get calculationTitleHint => 'Title (e.g. Plot Advance)';
+
+  @override
+  String get entriesTab => 'Entries';
+
+  @override
+  String get customersTab => 'Customers';
+
+  @override
+  String get addEntry => 'Add Entry';
+
+  @override
+  String get addCustomer => 'Add Customer';
+
+  @override
+  String get searchHint => 'Search customer, phone, or notes...';
+
+  @override
+  String get newCustomerTitle => 'New Customer';
+
+  @override
+  String get editCustomerTitle => 'Edit Customer';
+
+  @override
+  String get fullNameRequired => 'Full Name *';
+
+  @override
+  String get phoneNumberLabel => 'Phone Number';
+
+  @override
+  String get addressLabel => 'Address';
+
+  @override
+  String get notesOptionalLabel => 'Notes (optional)';
+
+  @override
+  String get newLedgerEntryTitle => 'New Ledger Entry';
+
+  @override
+  String get customerLabel => 'Customer';
+
+  @override
+  String get ledgerBookLabel => 'Ledger Book (e.g. Personal, Business)';
+
+  @override
+  String get viewAndSettle => 'View & Settle';
+
+  @override
+  String get deleteEntryTitle => 'Delete Entry?';
+
+  @override
+  String get deleteEntryBody =>
+      'This will delete this ledger entry and all its recorded payments.';
+
+  @override
+  String get deleteCustomerTitle => 'Delete Customer?';
+
+  @override
+  String deleteCustomerBody(String name) {
+    return 'Are you sure you want to delete $name?';
+  }
+
+  @override
+  String get cannotDeleteCustomerWithEntries =>
+      'Cannot delete customer with existing ledger entries.';
+
+  @override
+  String get partialPayment => 'Partial Payment';
+
+  @override
+  String get fullSettle => 'Full Settle';
+
+  @override
+  String get recordPaymentTitle => 'Record Payment';
+
+  @override
+  String get reviewConfirmPaymentTitle => 'Review & Confirm Payment';
+
+  @override
+  String get paymentAmountLabel => 'Payment Amount (₹)';
+
+  @override
+  String get paymentMethodLabel => 'Method';
+
+  @override
+  String get methodCash => 'Cash';
+
+  @override
+  String get methodUpi => 'UPI';
+
+  @override
+  String get methodBankTransfer => 'Bank Transfer';
+
+  @override
+  String get allocationRuleLabel => 'Allocation Rule';
+
+  @override
+  String get ruleInterestFirst => 'Interest First';
+
+  @override
+  String get rulePrincipalFirst => 'Principal First';
+
+  @override
+  String get ruleProportional => 'Proportional';
+
+  @override
+  String get confirmPayment => 'Confirm Payment';
+
+  @override
+  String get reviewLabel => 'Review';
+
+  @override
+  String get paymentRecordedTitle => 'Payment Recorded';
+
+  @override
+  String get shareReceipt => 'Share Receipt';
+
+  @override
+  String get noPaymentsYet => 'No payments recorded yet.';
+
+  @override
+  String get deletePaymentTitle => 'Delete Payment?';
+
+  @override
+  String get csvCopiedShared => 'CSV copied to clipboard & shared.';
+
+  @override
+  String get generatePdf => 'Generate PDF';
+
+  @override
+  String get lenderNameLabel => 'Lender Name';
+
+  @override
+  String get borrowerNameLabel => 'Borrower Name';
+
+  @override
+  String get interestTermsLabel => 'Interest Terms';
+
+  @override
+  String get repaymentTermsLabel => 'Repayment Terms';
 }

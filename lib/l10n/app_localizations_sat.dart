@@ -12,253 +12,474 @@ class AppLocalizationsSat extends AppLocalizations {
   String get appTitle => 'Vaddi Pro';
 
   @override
-  String get navHome => 'Home';
+  String get navHome => 'ᱚᱲᱟᱜ';
 
   @override
-  String get navCalculator => 'Calculator';
+  String get navCalculator => 'ᱞᱮᱠᱷᱟ ᱥᱟᱯᱟᱵ';
 
   @override
-  String get navLedger => 'Ledger';
+  String get navLedger => 'ᱠᱷᱟᱛᱟ';
 
   @override
-  String get navReports => 'Reports';
+  String get navReports => 'ᱨᱤᱯᱳᱨᱴ';
 
   @override
-  String get navProfile => 'Profile';
+  String get navProfile => 'ᱥᱮᱴᱤᱝᱥ';
 
   @override
-  String get dashboardTitle => 'Financial Summary';
+  String get dashboardTitle => 'ᱠᱟᱹᱣᱰᱤ ᱥᱟᱨᱟᱝᱥ';
 
   @override
-  String get totalMoneyLent => 'Money Given (Lent)';
+  String get totalMoneyLent => 'ᱮᱢ ᱟᱠᱟᱱ ᱠᱟᱹᱣᱰᱤ';
 
   @override
-  String get totalMoneyBorrowed => 'Money Taken (Borrowed)';
+  String get totalMoneyBorrowed => 'ᱦᱟᱛᱟᱣ ᱟᱠᱟᱱ ᱠᱟᱹᱣᱰᱤ';
 
   @override
-  String get interestReceivable => 'Interest Receivable';
+  String get interestReceivable => 'ᱧᱟᱢᱚᱜ ᱥᱩᱫᱽ';
 
   @override
-  String get interestPayable => 'Interest Payable';
+  String get interestPayable => 'ᱮᱢᱚᱜ ᱥᱩᱫᱽ';
 
   @override
-  String get quickActions => 'Quick Actions';
+  String get quickActions => 'ᱞᱚᱜᱚᱱ ᱠᱟᱹᱢᱤ';
 
   @override
-  String get openCalculator => 'Interest Calculator';
+  String get openCalculator => 'ᱥᱩᱫᱽ ᱞᱮᱠᱷᱟ ᱥᱟᱯᱟᱵ';
 
   @override
-  String get recentActivity => 'Recent Activity';
+  String get recentActivity => 'ᱱᱟᱣᱟ ᱞᱮᱱᱫᱮᱱ';
 
   @override
-  String get noTransactionsYet =>
-      'No ledger entries yet. Start by calculating interest or adding a record in Phase 3.';
+  String get noTransactionsYet => 'ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱡᱟᱦᱟᱸᱱ ᱠᱷᱟᱛᱟ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾';
 
   @override
-  String get calculatorTitle => 'Vaddi Calculator';
+  String get calculatorTitle => 'ᱥᱩᱫᱽ ᱞᱮᱠᱷᱟ ᱥᱟᱯᱟᱵ';
 
   @override
-  String get principalAmount => 'Principal Amount (₹)';
+  String get principalAmount => 'ᱢᱩᱲ ᱠᱟᱹᱣᱰᱤ (₹)';
 
   @override
-  String get interestRate => 'Interest Rate';
+  String get interestRate => 'ᱥᱩᱫᱽ ᱫᱚᱨ';
 
   @override
-  String get rateUnit => 'Rate Unit';
+  String get rateUnit => 'ᱫᱚᱨ ᱮᱠᱚᱠ';
 
   @override
-  String get ratePer100Month => '₹ per ₹100 / month';
+  String get ratePer100Month => '₹100 ᱨᱮ ᱪᱟᱸᱫᱚ (₹)';
 
   @override
-  String get rateAnnualPercent => '% per annum';
+  String get rateAnnualPercent => '% ᱥᱮᱨᱢᱟ';
 
   @override
-  String get rateMonthlyPercent => '% per month';
+  String get rateMonthlyPercent => '% ᱪᱟᱸᱫᱚ';
 
   @override
-  String get interestType => 'Interest Type';
+  String get interestType => 'ᱥᱩᱫᱽ ᱞᱮᱠᱟᱱ';
 
   @override
-  String get typeVillageVaddi => 'Village Vaddi';
+  String get typeVillageVaddi => 'ᱟᱹᱛᱩ ᱥᱩᱫᱽ';
 
   @override
-  String get typeSimple => 'Simple Interest';
+  String get typeSimple => 'ᱥᱟᱫᱷᱟᱨᱚᱱ ᱥᱩᱫᱽ';
 
   @override
-  String get typeCompound => 'Compound Interest';
+  String get typeCompound => 'ᱪᱚᱠᱨᱚᱵᱨᱤᱫᱷᱤ ᱥᱩᱫᱽ';
 
   @override
-  String get compoundingFrequency => 'Compounding';
+  String get compoundingFrequency => 'ᱪᱚᱠᱨᱚᱵᱨᱤᱫᱷᱤ ᱚᱠᱛᱚ';
 
   @override
-  String get freqMonthly => 'Monthly';
+  String get freqMonthly => 'ᱪᱟᱸᱫᱚ';
 
   @override
-  String get freqQuarterly => 'Quarterly';
+  String get freqQuarterly => 'ᱯᱮ ᱪᱟᱸᱫᱚ';
 
   @override
-  String get freqHalfYearly => 'Half-Yearly';
+  String get freqHalfYearly => 'ᱛᱟᱞᱟ ᱥᱮᱨᱢᱟ';
 
   @override
-  String get freqYearly => 'Yearly';
+  String get freqYearly => 'ᱥᱮᱨᱢᱟ';
 
   @override
-  String get startDate => 'Start Date';
+  String get startDate => 'ᱮᱛᱚᱦᱚᱵ ᱢᱟᱹᱦᱤᱛ';
 
   @override
-  String get endDate => 'End Date';
+  String get endDate => 'ᱢᱩᱪᱟᱹᱫ ᱢᱟᱹᱦᱤᱛ';
 
   @override
-  String get calculate => 'Calculate';
+  String get calculate => 'ᱞᱮᱠᱷᱟᱭ ᱢᱮ';
 
   @override
-  String get reset => 'Reset';
+  String get reset => 'ᱨᱤᱥᱮᱴ';
 
   @override
-  String get resultSummary => 'Calculation Breakdown';
+  String get resultSummary => 'ᱞᱮᱠᱷᱟ ᱵᱤᱵᱽᱨᱚᱱ';
 
   @override
-  String get durationLabel => 'Duration';
+  String get durationLabel => 'ᱚᱠᱛᱚ';
 
   @override
-  String get principalLabel => 'Principal';
+  String get principalLabel => 'ᱢᱩᱲ ᱠᱟᱹᱣᱰᱤ';
 
   @override
-  String get interestAmountLabel => 'Interest Amount';
+  String get interestAmountLabel => 'ᱥᱩᱫᱽ ᱠᱟᱹᱣᱰᱤ';
 
   @override
-  String get totalPayableLabel => 'Total Payable';
+  String get totalPayableLabel => 'ᱡᱚᱛᱚ ᱮᱢᱚᱜ';
 
   @override
-  String get effectiveRateLabel => 'Effective Rate';
+  String get effectiveRateLabel => 'ᱥᱩᱫᱽ ᱫᱚᱨ';
 
   @override
-  String get ledgerPlaceholderTitle => 'Money Ledger';
+  String get ledgerPlaceholderTitle => 'ᱠᱟᱹᱣᱰᱤ ᱠᱷᱟᱛᱟ';
 
   @override
-  String get ledgerPlaceholderBody =>
-      'Customer accounts, lending/borrowing entries, and offline SQLite storage will be added in Phase 3.';
+  String get ledgerPlaceholderBody => 'ᱜᱨᱟᱦᱚᱠ ᱵᱤᱵᱽᱨᱚᱱ᱾';
 
   @override
-  String get reportsPlaceholderTitle => 'Reports & Statements';
+  String get reportsPlaceholderTitle => 'ᱨᱤᱯᱳᱨᱴ';
 
   @override
-  String get reportsPlaceholderBody =>
-      'Charts, PDF/CSV statements, and Promissory Note templates will be added in Phase 5.';
+  String get reportsPlaceholderBody => 'PDF ᱟᱨ CSV ᱨᱤᱯᱳᱨᱴ᱾';
 
   @override
-  String get profileTitle => 'Settings & Profile';
+  String get profileTitle => 'ᱥᱮᱴᱤᱝᱥ';
 
   @override
-  String get languageSetting => 'Language';
+  String get languageSetting => 'ᱯᱟᱹᱨᱥᱤ';
 
   @override
-  String get themeSetting => 'Appearance';
+  String get themeSetting => 'ᱛᱷᱤᱢ';
 
   @override
-  String get themeSystem => 'System Default';
+  String get themeSystem => 'ᱥᱤᱥᱴᱚᱢ';
 
   @override
-  String get themeLight => 'Light';
+  String get themeLight => 'ᱞᱟᱭᱤᱴ';
 
   @override
-  String get themeDark => 'Dark';
+  String get themeDark => 'ᱰᱟᱨᱠ';
 
   @override
-  String get storageModeTitle => 'Offline-Only Storage';
+  String get storageModeTitle => 'ᱚᱯᱷᱞᱟᱭᱤᱱ ᱥᱴᱳᱨᱮᱡᱽ';
 
   @override
   String get storageModeSubtitle =>
-      'All data is stored locally on your device. No account or cloud login required.';
+      'ᱡᱚᱛᱚ ᱰᱟᱴᱟ ᱟᱢᱟᱜ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱨᱮᱜᱮ ᱥᱩᱨᱚᱠᱷᱤᱛ ᱛᱟᱦᱮᱸᱱᱟ᱾';
 
   @override
   String get invalidInputError =>
-      'Please enter a valid positive principal and interest rate.';
+      'ᱫᱚᱭᱟ ᱠᱟᱛᱮ ᱴᱷᱤᱠ ᱢᱩᱲ ᱠᱟᱹᱣᱰᱤ ᱟᱨ ᱥᱩᱫᱽ ᱫᱚᱨ ᱮᱢ ᱢᱮ᱾';
 
   @override
-  String get invalidDateError => 'End date must be on or after start date.';
+  String get invalidDateError =>
+      'ᱢᱩᱪᱟᱹᱫ ᱢᱟᱹᱦᱤᱛ ᱮᱛᱚᱦᱚᱵ ᱢᱟᱹᱦᱤᱛ ᱠᱷᱚᱱ ᱞᱟᱦᱟ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾';
 
   @override
-  String get appPinLock => 'App PIN Lock';
+  String get appPinLock => 'ᱮᱯ ᱯᱤᱱ ᱞᱚᱠ';
 
   @override
-  String get pinEnabledSubtitle => '4-digit PIN is enabled';
+  String get pinEnabledSubtitle => '4-ᱮᱞ ᱯᱤᱱ ᱪᱟᱹᱞᱩ ᱢᱮᱱᱟᱜᱼᱟ';
 
   @override
-  String get pinDisabledSubtitle =>
-      'Protect your financial ledger with a 4-digit PIN';
+  String get pinDisabledSubtitle => '4-ᱮᱞ ᱯᱤᱱ ᱛᱮ ᱠᱷᱟᱛᱟ ᱥᱩᱨᱚᱠᱷᱤᱛ ᱫᱚᱦᱚᱭ ᱢᱮ';
 
   @override
-  String get setPin => 'Set PIN';
+  String get setPin => 'ᱯᱤᱱ ᱥᱮᱴ ᱢᱮ';
 
   @override
-  String get disablePin => 'Disable';
+  String get disablePin => 'ᱵᱚᱱᱫᱚᱭ ᱢᱮ';
 
   @override
-  String get lockAppNow => 'Lock App Now';
+  String get lockAppNow => 'ᱱᱤᱛᱚᱜ ᱞᱚᱠ ᱢᱮ';
 
   @override
-  String get exportBackupTitle => 'Export Local Backup (JSON)';
+  String get exportBackupTitle => 'ᱞᱳᱠᱟᱞ ᱵᱮᱠᱟᱯ ᱮᱠᱥᱯᱳᱨᱴ (JSON)';
 
   @override
-  String get exportBackupSubtitle =>
-      'Copy or share your complete offline database';
+  String get exportBackupSubtitle => 'ᱡᱚᱛᱚ ᱚᱯᱷᱞᱟᱭᱤᱱ ᱰᱟᱴᱟ ᱠᱚᱯᱤ ᱟᱨ ᱥᱮᱭᱟᱨ ᱢᱮ';
 
   @override
-  String get restoreBackupTitle => 'Restore from Backup (JSON)';
+  String get restoreBackupTitle => 'ᱵᱮᱠᱟᱯ ᱠᱷᱚᱱ ᱨᱤᱥᱴᱳᱨ ᱢᱮ (JSON)';
 
   @override
-  String get restoreBackupSubtitle =>
-      'Paste a previously exported Vaddi Pro JSON backup';
+  String get restoreBackupSubtitle => 'ᱞᱟᱦᱟᱛᱮ ᱮᱠᱥᱯᱳᱨᱴ ᱟᱠᱟᱱ JSON ᱯᱮᱥᱴ ᱢᱮ';
 
   @override
-  String get privacyNoticeTitle => 'Privacy & Legal Notice';
+  String get privacyNoticeTitle => 'ᱩᱠᱩ ᱟᱨ ᱟᱹᱭᱤᱱ ᱥᱩᱪᱱᱟ';
 
   @override
   String get privacyNoticeSubtitle =>
-      'Vaddi Pro is an offline personal record-keeping & calculator tool. No personal financial data leaves your device.';
+      'Vaddi Pro ᱫᱚ ᱢᱤᱫ ᱚᱯᱷᱞᱟᱭᱤᱱ ᱱᱤᱡᱮᱨ ᱠᱷᱟᱛᱟ ᱟᱨ ᱞᱮᱠᱷᱟ ᱥᱟᱯᱟᱵ ᱠᱟᱱᱟ᱾';
 
   @override
-  String get saveCalculation => 'Save Calculation';
+  String get saveCalculation => 'ᱞᱮᱠᱷᱟ ᱥᱮᱵᱷ ᱢᱮ';
 
   @override
-  String get savedCalculations => 'Saved Calculations';
+  String get savedCalculations => 'ᱥᱮᱵᱷ ᱟᱠᱟᱱ ᱞᱮᱠᱷᱟ';
 
   @override
-  String get exportPdfTitle => 'Export Ledger Statement (PDF)';
+  String get exportPdfTitle => 'ᱠᱷᱟᱛᱟ ᱵᱤᱵᱽᱨᱚᱱ (PDF)';
 
   @override
-  String get exportPdfSubtitle =>
-      'Print or save complete customer & balance summary';
+  String get exportPdfSubtitle => 'ᱜᱨᱟᱦᱚᱠ ᱟᱨ ᱵᱟᱹᱠᱤ ᱥᱟᱨᱟᱝᱥ ᱯᱨᱤᱱᱴ ᱢᱮ';
 
   @override
-  String get exportCsvTitle => 'Export Ledger (CSV)';
+  String get exportCsvTitle => 'ᱠᱷᱟᱛᱟ ᱮᱠᱥᱯᱳᱨᱴ (CSV)';
 
   @override
-  String get exportCsvSubtitle => 'Share or copy spreadsheet-ready CSV data';
+  String get exportCsvSubtitle => 'CSV ᱰᱟᱴᱟ ᱥᱮᱭᱟᱨ ᱟᱨ ᱠᱚᱯᱤ ᱢᱮ';
 
   @override
-  String get promissoryNoteTitle => 'Promissory Note (Template PDF)';
+  String get promissoryNoteTitle => 'ᱠᱟᱨᱟᱨ ᱥᱟᱠᱟᱢ (ᱱᱚᱢᱩᱱᱟ PDF)';
 
   @override
-  String get promissoryNoteSubtitle =>
-      'Generate printable agreement template (non-legal)';
+  String get promissoryNoteSubtitle => 'ᱯᱨᱤᱱᱴ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱨᱟᱨ ᱱᱚᱢᱩᱱᱟ';
 
   @override
-  String get portfolioBreakdown => 'Portfolio Breakdown';
+  String get portfolioBreakdown => 'ᱯᱳᱨᱴᱯᱷᱳᱞᱤᱳ ᱵᱤᱵᱽᱨᱚᱱ';
 
   @override
-  String get enterPinToUnlock => 'Enter PIN to Unlock';
+  String get enterPinToUnlock => 'ᱡᱷᱤᱡ ᱞᱟᱹᱜᱤᱫ ᱯᱤᱱ ᱮᱢ ᱢᱮ';
 
   @override
-  String get unlock => 'Unlock';
+  String get unlock => 'ᱡᱷᱤᱡ ᱢᱮ';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'ᱵᱟᱹᱛᱤᱞ';
 
   @override
-  String get save => 'Save';
+  String get save => 'ᱥᱮᱵᱷ';
 
   @override
-  String get close => 'Close';
+  String get close => 'ᱵᱚᱱᱫᱚ';
+
+  @override
+  String get themePreset => 'ᱛᱷᱤᱢ ᱥᱴᱟᱭᱤᱞ';
+
+  @override
+  String get hideFinancialAmounts => 'ᱠᱟᱹᱣᱰᱤ ᱩᱠᱩᱭ ᱢᱮ';
+
+  @override
+  String get clearAllLocalData => 'ᱡᱚᱛᱚ ᱞᱳᱠᱟᱞ ᱰᱟᱴᱟ ᱢᱮᱴᱟᱣ ᱢᱮ';
+
+  @override
+  String get clearAllLocalDataSubtitle => 'ᱡᱚᱛᱚ ᱜᱨᱟᱦᱚᱠ, ᱠᱷᱟᱛᱟ ᱟᱨ ᱮᱢ ᱢᱮᱴᱟᱣ ᱢᱮ';
+
+  @override
+  String get clearAllDialogTitle => 'ᱡᱚᱛᱚ ᱞᱳᱠᱟᱞ ᱰᱟᱴᱟ ᱢᱮᱴᱟᱣᱟᱢ?';
+
+  @override
+  String get clearAllDialogBody =>
+      'ᱱᱚᱣᱟ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱠᱷᱚᱱ ᱡᱚᱛᱚ ᱜᱨᱟᱦᱚᱠ, ᱠᱷᱟᱛᱟ ᱟᱨ ᱮᱢ ᱡᱟᱭᱡᱩᱜᱽ ᱞᱟᱹᱜᱤᱫ ᱢᱮᱴᱟᱣᱜᱼᱟ᱾';
+
+  @override
+  String get deleteAll => 'ᱡᱚᱛᱚ ᱢᱮᱴᱟᱣ ᱢᱮ';
+
+  @override
+  String get allLocalDataCleared => 'ᱡᱚᱛᱚ ᱞᱳᱠᱟᱞ ᱰᱟᱴᱟ ᱢᱮᱴᱟᱣ ᱮᱱᱟ᱾';
+
+  @override
+  String get restore => 'ᱨᱤᱥᱴᱳᱨ';
+
+  @override
+  String get backupCopiedShared => 'ᱵᱮᱠᱟᱯ JSON ᱠᱚᱯᱤ ᱟᱨ ᱥᱮᱭᱟᱨ ᱮᱱᱟ᱾';
+
+  @override
+  String get invalidBackupJson => 'ᱵᱟᱹᱲᱤᱡ ᱵᱮᱠᱟᱯ JSON ᱯᱷᱚᱨᱢᱮᱴ᱾';
+
+  @override
+  String restoredCountMessage(int customers, int entries) {
+    return '$customers ᱜᱨᱟᱦᱚᱠ ᱟᱨ $entries ᱠᱷᱟᱛᱟ ᱨᱤᱥᱴᱳᱨ ᱮᱱᱟ᱾';
+  }
+
+  @override
+  String get incorrectPin => 'ᱵᱟᱹᱲᱤᱡ ᱯᱤᱱ';
+
+  @override
+  String get offlineStatus => 'ᱚᱯᱷᱞᱟᱭᱤᱱ';
+
+  @override
+  String get recentCustomers => 'ᱱᱟᱣᱟ ᱜᱨᱟᱦᱚᱠ';
+
+  @override
+  String get upcomingReminders => 'ᱦᱤᱡᱩᱜ ᱢᱟᱹᱦᱤᱛ';
+
+  @override
+  String get givenLabel => 'ᱮᱢ ᱟᱠᱟᱱ';
+
+  @override
+  String get takenLabel => 'ᱦᱟᱛᱟᱣ ᱟᱠᱟᱱ';
+
+  @override
+  String get activeLabel => 'ᱪᱟᱹᱞᱩ';
+
+  @override
+  String get settledLabel => 'ᱪᱟᱵᱟ ᱮᱱᱟ';
+
+  @override
+  String get overdueLabel => 'ᱚᱠᱛᱚ ᱯᱟᱨᱚᱢ';
+
+  @override
+  String get dueSoonLabel => 'ᱞᱚᱜᱚᱱ';
+
+  @override
+  String get deleteLabel => 'ᱢᱮᱴᱟᱣ';
+
+  @override
+  String get shareLabel => 'ᱥᱮᱭᱟᱨ';
+
+  @override
+  String get doneLabel => 'ᱦᱩᱭ ᱮᱱᱟ';
+
+  @override
+  String get backLabel => 'ᱛᱟᱭᱚᱢ';
+
+  @override
+  String get calculationSaved => 'ᱞᱮᱠᱷᱟ ᱥᱮᱵᱷ ᱮᱱᱟ᱾';
+
+  @override
+  String get noSavedCalculations => 'ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱥᱮᱵᱷ ᱟᱠᱟᱱ ᱞᱮᱠᱷᱟ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾';
+
+  @override
+  String get calculationTitleHint => 'ᱧᱩᱛᱩᱢ';
+
+  @override
+  String get entriesTab => 'ᱠᱷᱟᱛᱟ';
+
+  @override
+  String get customersTab => 'ᱜᱨᱟᱦᱚᱠ';
+
+  @override
+  String get addEntry => 'ᱠᱷᱟᱛᱟ ᱥᱮᱞᱮᱫ ᱢᱮ';
+
+  @override
+  String get addCustomer => 'ᱜᱨᱟᱦᱚᱠ ᱥᱮᱞᱮᱫ ᱢᱮ';
+
+  @override
+  String get searchHint => 'ᱜᱨᱟᱦᱚᱠ ᱟᱨ ᱯᱷᱳᱱ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ...';
+
+  @override
+  String get newCustomerTitle => 'ᱱᱟᱣᱟ ᱜᱨᱟᱦᱚᱠ';
+
+  @override
+  String get editCustomerTitle => 'ᱜᱨᱟᱦᱚᱠ ᱥᱟᱯᱲᱟᱣ';
+
+  @override
+  String get fullNameRequired => 'ᱯᱩᱨᱟᱹ ᱧᱩᱛᱩᱢ *';
+
+  @override
+  String get phoneNumberLabel => 'ᱯᱷᱳᱱ ᱱᱚᱢᱵᱚᱨ';
+
+  @override
+  String get addressLabel => 'ᱴᱷᱤᱠᱟᱹᱱᱟ';
+
+  @override
+  String get notesOptionalLabel => 'ᱱᱳᱴ (ᱤᱪᱷᱟ)';
+
+  @override
+  String get newLedgerEntryTitle => 'ᱱᱟᱣᱟ ᱠᱷᱟᱛᱟ';
+
+  @override
+  String get customerLabel => 'ᱜᱨᱟᱦᱚᱠ';
+
+  @override
+  String get ledgerBookLabel => 'ᱠᱷᱟᱛᱟ ᱯᱚᱛᱚᱵ';
+
+  @override
+  String get viewAndSettle => 'ᱧᱮᱞ ᱟᱨ ᱪᱟᱵᱟᱭ ᱢᱮ';
+
+  @override
+  String get deleteEntryTitle => 'ᱠᱷᱟᱛᱟ ᱢᱮᱴᱟᱣᱟᱢ?';
+
+  @override
+  String get deleteEntryBody => 'ᱱᱚᱣᱟ ᱠᱷᱟᱛᱟ ᱟᱨ ᱱᱚᱣᱟ ᱨᱮᱱᱟᱜ ᱡᱚᱛᱚ ᱮᱢ ᱢᱮᱴᱟᱣᱜᱼᱟ᱾';
+
+  @override
+  String get deleteCustomerTitle => 'ᱜᱨᱟᱦᱚᱠ ᱢᱮᱴᱟᱣᱟᱢ?';
+
+  @override
+  String deleteCustomerBody(String name) {
+    return 'ᱪᱮᱫ ᱟᱢ $name ᱢᱮᱴᱟᱣ ᱥᱟᱱᱟᱢ ᱠᱟᱱᱟ?';
+  }
+
+  @override
+  String get cannotDeleteCustomerWithEntries =>
+      'ᱠᱷᱟᱛᱟ ᱢᱮᱱᱟᱜ ᱜᱨᱟᱦᱚᱠ ᱵᱟᱝ ᱢᱮᱴᱟᱣ ᱜᱟᱱᱚᱜᱼᱟ᱾';
+
+  @override
+  String get partialPayment => 'ᱛᱟᱞᱟ ᱮᱢ';
+
+  @override
+  String get fullSettle => 'ᱯᱩᱨᱟᱹ ᱪᱟᱵᱟ';
+
+  @override
+  String get recordPaymentTitle => 'ᱮᱢ ᱚᱞ ᱢᱮ';
+
+  @override
+  String get reviewConfirmPaymentTitle => 'ᱮᱢ ᱧᱮᱞ ᱟᱨ ᱯᱩᱥᱴᱤ ᱢᱮ';
+
+  @override
+  String get paymentAmountLabel => 'ᱮᱢ ᱠᱟᱹᱣᱰᱤ (₹)';
+
+  @override
+  String get paymentMethodLabel => 'ᱦᱚᱨᱟ';
+
+  @override
+  String get methodCash => 'ᱱᱚᱜᱚᱫ';
+
+  @override
+  String get methodUpi => 'UPI';
+
+  @override
+  String get methodBankTransfer => 'ᱵᱮᱝᱠ ᱴᱨᱟᱱᱥᱯᱷᱚᱨ';
+
+  @override
+  String get allocationRuleLabel => 'ᱦᱟᱹᱴᱤᱧ ᱱᱤᱭᱚᱢ';
+
+  @override
+  String get ruleInterestFirst => 'ᱞᱟᱦᱟ ᱥᱩᱫᱽ';
+
+  @override
+  String get rulePrincipalFirst => 'ᱞᱟᱦᱟ ᱢᱩᱲ';
+
+  @override
+  String get ruleProportional => 'ᱥᱚᱢᱟᱱ ᱦᱟᱹᱴᱤᱧ';
+
+  @override
+  String get confirmPayment => 'ᱮᱢ ᱯᱩᱥᱴᱤ ᱢᱮ';
+
+  @override
+  String get reviewLabel => 'ᱧᱮᱞ';
+
+  @override
+  String get paymentRecordedTitle => 'ᱮᱢ ᱚᱞ ᱮᱱᱟ';
+
+  @override
+  String get shareReceipt => 'ᱨᱚᱥᱤᱫ ᱥᱮᱭᱟᱨ ᱢᱮ';
+
+  @override
+  String get noPaymentsYet => 'ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱡᱟᱦᱟᱸᱱ ᱮᱢ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾';
+
+  @override
+  String get deletePaymentTitle => 'ᱮᱢ ᱢᱮᱴᱟᱣᱟᱢ?';
+
+  @override
+  String get csvCopiedShared => 'CSV ᱠᱚᱯᱤ ᱟᱨ ᱥᱮᱭᱟᱨ ᱮᱱᱟ᱾';
+
+  @override
+  String get generatePdf => 'PDF ᱵᱮᱱᱟᱣ ᱢᱮ';
+
+  @override
+  String get lenderNameLabel => 'ᱩᱫᱷᱟᱹᱨ ᱮᱢᱤᱡ ᱧᱩᱛᱩᱢ';
+
+  @override
+  String get borrowerNameLabel => 'ᱩᱫᱷᱟᱹᱨ ᱦᱟᱛᱟᱣᱤᱡ ᱧᱩᱛᱩᱢ';
+
+  @override
+  String get interestTermsLabel => 'ᱥᱩᱫᱽ ᱥᱚᱨᱛ';
+
+  @override
+  String get repaymentTermsLabel => 'ᱨᱩᱣᱟᱹᱲ ᱥᱚᱨᱛ';
 }

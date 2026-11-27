@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:vaddi_pro/l10n/app_localizations.dart';
 import 'package:vaddi_pro/ui/core/motion/app_motion.dart';
 import 'package:vaddi_pro/ui/core/theme/app_theme.dart';
 
@@ -136,10 +137,11 @@ class OfflineBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final semantic = Theme.of(context).extension<AppSemanticColors>();
     final color = semantic?.success ?? Colors.teal;
     return Semantics(
-      label: 'Offline mode active',
+      label: l10n.offlineStatus,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
@@ -152,7 +154,7 @@ class OfflineBadge extends StatelessWidget {
             Icon(Icons.offline_pin_outlined, size: 14, color: color),
             const SizedBox(width: 4),
             Text(
-              'Offline',
+              l10n.offlineStatus,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: color,
                     fontWeight: FontWeight.w600,
@@ -180,6 +182,7 @@ class PaymentSuccessDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final semantic = Theme.of(context).extension<AppSemanticColors>();
     final successColor = semantic?.success ?? Colors.green;
     final duration = AppMotion.resolve(context, AppMotion.successConfirmation);
@@ -208,7 +211,7 @@ class PaymentSuccessDialog extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            'Payment Recorded',
+            l10n.paymentRecordedTitle,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -223,7 +226,7 @@ class PaymentSuccessDialog extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Updated Balance Due: $remainingFormatted',
+            remainingFormatted,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
@@ -233,11 +236,11 @@ class PaymentSuccessDialog extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: onShareReceipt,
           icon: const Icon(Icons.share_outlined, size: 18),
-          label: const Text('Share Receipt'),
+          label: Text(l10n.shareReceipt),
         ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Done'),
+          child: Text(l10n.doneLabel),
         ),
       ],
     );

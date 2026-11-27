@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:vaddi_pro/domain/models/locale_metadata.dart';
 
 class AppLocaleOption {
   const AppLocaleOption({
@@ -15,49 +16,17 @@ class AppLocaleOption {
 }
 
 /// English + all 22 languages of the Eighth Schedule of the Constitution of India.
-const List<AppLocaleOption> kAppLocaleOptions = [
-  AppLocaleOption(locale: Locale('en'), displayName: 'English'),
-  AppLocaleOption(locale: Locale('as'), displayName: 'অসমীয়া (Assamese)'),
-  AppLocaleOption(locale: Locale('bn'), displayName: 'বাংলা (Bengali)'),
-  AppLocaleOption(locale: Locale('brx'), displayName: 'बर’ (Bodo)'),
-  AppLocaleOption(locale: Locale('doi'), displayName: 'डोगरी (Dogri)'),
-  AppLocaleOption(locale: Locale('gu'), displayName: 'ગુજરાતી (Gujarati)'),
-  AppLocaleOption(locale: Locale('hi'), displayName: 'हिन्दी (Hindi)'),
-  AppLocaleOption(locale: Locale('kn'), displayName: 'ಕನ್ನಡ (Kannada)'),
-  AppLocaleOption(
-    locale: Locale('ks'),
-    displayName: 'کٲشُر (Kashmiri)',
-    isRtl: true,
-  ),
-  AppLocaleOption(locale: Locale('kok'), displayName: 'कोंकणी (Konkani)'),
-  AppLocaleOption(locale: Locale('mai'), displayName: 'मैथिली (Maithili)'),
-  AppLocaleOption(locale: Locale('ml'), displayName: 'മലയാളം (Malayalam)'),
-  AppLocaleOption(locale: Locale('mni'), displayName: 'মৈতৈলোন্ (Manipuri)'),
-  AppLocaleOption(locale: Locale('mr'), displayName: 'मराठी (Marathi)'),
-  AppLocaleOption(locale: Locale('ne'), displayName: 'नेपाली (Nepali)'),
-  AppLocaleOption(locale: Locale('or'), displayName: 'ଓଡ଼ିଆ (Odia)'),
-  AppLocaleOption(locale: Locale('pa'), displayName: 'ਪੰਜਾਬੀ (Punjabi)'),
-  AppLocaleOption(locale: Locale('sa'), displayName: 'संस्कृतम् (Sanskrit)'),
-  AppLocaleOption(locale: Locale('sat'), displayName: 'ᱥᱟᱱᱛᱟᱲᱤ (Santali)'),
-  AppLocaleOption(
-    locale: Locale('sd'),
-    displayName: 'سنڌي (Sindhi)',
-    isRtl: true,
-  ),
-  AppLocaleOption(locale: Locale('ta'), displayName: 'தமிழ் (Tamil)'),
-  AppLocaleOption(locale: Locale('te'), displayName: 'తెలుగు (Telugu)'),
-  AppLocaleOption(
-    locale: Locale('ur'),
-    displayName: 'اردو (Urdu)',
-    isRtl: true,
-  ),
-];
+final List<AppLocaleOption> kAppLocaleOptions = kSupportedLocaleMetadata
+    .map(
+      (m) => AppLocaleOption(
+        locale: Locale(m.languageCode),
+        displayName: m.displayName,
+        isRtl: m.isRtl,
+      ),
+    )
+    .toList(growable: false);
 
-bool isRtlLocale(Locale locale) {
-  return kAppLocaleOptions.any(
-    (opt) => opt.locale.languageCode == locale.languageCode && opt.isRtl,
-  );
-}
+bool isRtlLocale(Locale locale) => isRtlLanguageCode(locale.languageCode);
 
 /// Provides MaterialLocalizations fallback (English) for Eighth Schedule
 /// locales not yet bundled in Flutter's GlobalMaterialLocalizations.

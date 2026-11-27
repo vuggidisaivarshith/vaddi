@@ -83,7 +83,7 @@ class ProfileView extends ConsumerWidget {
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.palette_outlined),
-                  title: const Text('Theme Preset'),
+                  title: Text(l10n.themePreset),
                   trailing: DropdownButton<AppThemePreset>(
                     value: settings.themePreset,
                     underline: const SizedBox.shrink(),
@@ -102,7 +102,7 @@ class ProfileView extends ConsumerWidget {
                 const Divider(height: 1),
                 SwitchListTile(
                   secondary: const Icon(Icons.visibility_off_outlined),
-                  title: const Text('Hide Financial Amounts'),
+                  title: Text(l10n.hideFinancialAmounts),
                   value: settings.hideAmounts,
                   onChanged: (_) => notifier.toggleHideAmounts(),
                 ),
@@ -159,8 +159,8 @@ class ProfileView extends ConsumerWidget {
                     await Share.share(jsonStr, subject: 'Vaddi Pro Backup');
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Backup JSON copied & shared.'),
+                        SnackBar(
+                          content: Text(l10n.backupCopiedShared),
                         ),
                       );
                     }
@@ -180,14 +180,12 @@ class ProfileView extends ConsumerWidget {
                     color: Theme.of(context).colorScheme.error,
                   ),
                   title: Text(
-                    'Clear All Local Data',
+                    l10n.clearAllLocalData,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
                   ),
-                  subtitle: const Text(
-                    'Delete all customers, entries, payments, logs, and saved calculations',
-                  ),
+                  subtitle: Text(l10n.clearAllLocalDataSubtitle),
                   onTap: () => _showClearAllDialog(context, ref, l10n),
                 ),
               ],
@@ -281,8 +279,10 @@ class ProfileView extends ConsumerWidget {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        'Restored ${snapshot.customers.length} customers and '
-                        '${snapshot.entries.length} entries.',
+                        l10n.restoredCountMessage(
+                          snapshot.customers.length,
+                          snapshot.entries.length,
+                        ),
                       ),
                     ),
                   );
@@ -290,14 +290,14 @@ class ProfileView extends ConsumerWidget {
               } catch (_) {
                 if (dialogContext.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Invalid backup JSON format.'),
+                    SnackBar(
+                      content: Text(l10n.invalidBackupJson),
                     ),
                   );
                 }
               }
             },
-            child: const Text('Restore'),
+            child: Text(l10n.restore),
           ),
         ],
       ),
@@ -312,11 +312,8 @@ class ProfileView extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Clear All Local Data?'),
-        content: const Text(
-          'This will permanently delete all customers, ledger entries, '
-          'payments, audit logs, and saved calculations from this device.',
-        ),
+        title: Text(l10n.clearAllDialogTitle),
+        content: Text(l10n.clearAllDialogBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -324,7 +321,7 @@ class ProfileView extends ConsumerWidget {
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Delete All'),
+            child: Text(l10n.deleteAll),
           ),
         ],
       ),
@@ -333,7 +330,7 @@ class ProfileView extends ConsumerWidget {
       await ref.read(ledgerProvider.notifier).clearAllData();
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('All local ledger data cleared.')),
+          SnackBar(content: Text(l10n.allLocalDataCleared)),
         );
       }
     }

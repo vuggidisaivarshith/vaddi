@@ -12,253 +12,473 @@ class AppLocalizationsMai extends AppLocalizations {
   String get appTitle => 'Vaddi Pro';
 
   @override
-  String get navHome => 'Home';
+  String get navHome => 'होम';
 
   @override
-  String get navCalculator => 'Calculator';
+  String get navCalculator => 'कैलकुलेटर';
 
   @override
-  String get navLedger => 'Ledger';
+  String get navLedger => 'खाता';
 
   @override
-  String get navReports => 'Reports';
+  String get navReports => 'रिपोर्ट';
 
   @override
-  String get navProfile => 'Profile';
+  String get navProfile => 'सेटिंग्स';
 
   @override
-  String get dashboardTitle => 'Financial Summary';
+  String get dashboardTitle => 'वित्तीय सारांश';
 
   @override
-  String get totalMoneyLent => 'Money Given (Lent)';
+  String get totalMoneyLent => 'देल गेल पइसा';
 
   @override
-  String get totalMoneyBorrowed => 'Money Taken (Borrowed)';
+  String get totalMoneyBorrowed => 'लेल गेल पइसा';
 
   @override
-  String get interestReceivable => 'Interest Receivable';
+  String get interestReceivable => 'पएबाक सूद';
 
   @override
-  String get interestPayable => 'Interest Payable';
+  String get interestPayable => 'देबाक सूद';
 
   @override
-  String get quickActions => 'Quick Actions';
+  String get quickActions => 'त्वरित काज';
 
   @override
-  String get openCalculator => 'Interest Calculator';
+  String get openCalculator => 'सूद कैलकुलेटर';
 
   @override
-  String get recentActivity => 'Recent Activity';
+  String get recentActivity => 'हालक लेन-देन';
 
   @override
-  String get noTransactionsYet =>
-      'No ledger entries yet. Start by calculating interest or adding a record in Phase 3.';
+  String get noTransactionsYet => 'अखन धरि कोनो खाता नहि अछि।';
 
   @override
-  String get calculatorTitle => 'Vaddi Calculator';
+  String get calculatorTitle => 'सूद कैलकुलेटर';
 
   @override
-  String get principalAmount => 'Principal Amount (₹)';
+  String get principalAmount => 'मूलधन (₹)';
 
   @override
-  String get interestRate => 'Interest Rate';
+  String get interestRate => 'सूद दर';
 
   @override
-  String get rateUnit => 'Rate Unit';
+  String get rateUnit => 'दर इकाई';
 
   @override
-  String get ratePer100Month => '₹ per ₹100 / month';
+  String get ratePer100Month => '₹100 प्रति माह (₹)';
 
   @override
-  String get rateAnnualPercent => '% per annum';
+  String get rateAnnualPercent => '% वार्षिक';
 
   @override
-  String get rateMonthlyPercent => '% per month';
+  String get rateMonthlyPercent => '% मासिक';
 
   @override
-  String get interestType => 'Interest Type';
+  String get interestType => 'सूदक प्रकार';
 
   @override
-  String get typeVillageVaddi => 'Village Vaddi';
+  String get typeVillageVaddi => 'गामक सूद';
 
   @override
-  String get typeSimple => 'Simple Interest';
+  String get typeSimple => 'साधारण सूद';
 
   @override
-  String get typeCompound => 'Compound Interest';
+  String get typeCompound => 'चक्रवृद्धि सूद';
 
   @override
-  String get compoundingFrequency => 'Compounding';
+  String get compoundingFrequency => 'चक्रवृद्धि अवधि';
 
   @override
-  String get freqMonthly => 'Monthly';
+  String get freqMonthly => 'मासिक';
 
   @override
-  String get freqQuarterly => 'Quarterly';
+  String get freqQuarterly => 'तिमाही';
 
   @override
-  String get freqHalfYearly => 'Half-Yearly';
+  String get freqHalfYearly => 'छमाही';
 
   @override
-  String get freqYearly => 'Yearly';
+  String get freqYearly => 'वार्षिक';
 
   @override
-  String get startDate => 'Start Date';
+  String get startDate => 'शुरू तिथि';
 
   @override
-  String get endDate => 'End Date';
+  String get endDate => 'अंतिम तिथि';
 
   @override
-  String get calculate => 'Calculate';
+  String get calculate => 'गणना करू';
 
   @override
-  String get reset => 'Reset';
+  String get reset => 'रीसेट';
 
   @override
-  String get resultSummary => 'Calculation Breakdown';
+  String get resultSummary => 'गणना विवरण';
 
   @override
-  String get durationLabel => 'Duration';
+  String get durationLabel => 'अवधि';
 
   @override
-  String get principalLabel => 'Principal';
+  String get principalLabel => 'मूलधन';
 
   @override
-  String get interestAmountLabel => 'Interest Amount';
+  String get interestAmountLabel => 'सूद राशि';
 
   @override
-  String get totalPayableLabel => 'Total Payable';
+  String get totalPayableLabel => 'कुल देय';
 
   @override
-  String get effectiveRateLabel => 'Effective Rate';
+  String get effectiveRateLabel => 'प्रभावी दर';
 
   @override
-  String get ledgerPlaceholderTitle => 'Money Ledger';
+  String get ledgerPlaceholderTitle => 'पइसा खाता';
 
   @override
-  String get ledgerPlaceholderBody =>
-      'Customer accounts, lending/borrowing entries, and offline SQLite storage will be added in Phase 3.';
+  String get ledgerPlaceholderBody => 'ग्राहक विवरण।';
 
   @override
-  String get reportsPlaceholderTitle => 'Reports & Statements';
+  String get reportsPlaceholderTitle => 'रिपोर्ट';
 
   @override
-  String get reportsPlaceholderBody =>
-      'Charts, PDF/CSV statements, and Promissory Note templates will be added in Phase 5.';
+  String get reportsPlaceholderBody => 'PDF आ CSV रिपोर्ट।';
 
   @override
-  String get profileTitle => 'Settings & Profile';
+  String get profileTitle => 'सेटिंग्स';
 
   @override
-  String get languageSetting => 'Language';
+  String get languageSetting => 'भाषा';
 
   @override
-  String get themeSetting => 'Appearance';
+  String get themeSetting => 'थीम';
 
   @override
-  String get themeSystem => 'System Default';
+  String get themeSystem => 'सिस्टम';
 
   @override
-  String get themeLight => 'Light';
+  String get themeLight => 'लाइट';
 
   @override
-  String get themeDark => 'Dark';
+  String get themeDark => 'डार्क';
 
   @override
-  String get storageModeTitle => 'Offline-Only Storage';
+  String get storageModeTitle => 'ऑफलाइन संग्रहण';
 
   @override
   String get storageModeSubtitle =>
-      'All data is stored locally on your device. No account or cloud login required.';
+      'सभ डेटा अहींक डिवाइस पर सुरक्षित रहैत अछि।';
 
   @override
-  String get invalidInputError =>
-      'Please enter a valid positive principal and interest rate.';
+  String get invalidInputError => 'कृपया सही मूलधन आ सूद दर लिखू।';
 
   @override
-  String get invalidDateError => 'End date must be on or after start date.';
+  String get invalidDateError =>
+      'अंतिम तिथि शुरू तिथि सँ पहिने नहि भऽ सकैत अछि।';
 
   @override
-  String get appPinLock => 'App PIN Lock';
+  String get appPinLock => 'ऐप पिन लॉक';
 
   @override
-  String get pinEnabledSubtitle => '4-digit PIN is enabled';
+  String get pinEnabledSubtitle => '४-अंकक पिन चालू अछि';
 
   @override
-  String get pinDisabledSubtitle =>
-      'Protect your financial ledger with a 4-digit PIN';
+  String get pinDisabledSubtitle => '४-अंकक पिन सँ खाता सुरक्षित करू';
 
   @override
-  String get setPin => 'Set PIN';
+  String get setPin => 'पिन सेट करू';
 
   @override
-  String get disablePin => 'Disable';
+  String get disablePin => 'बन्द करू';
 
   @override
-  String get lockAppNow => 'Lock App Now';
+  String get lockAppNow => 'अखन लॉक करू';
 
   @override
-  String get exportBackupTitle => 'Export Local Backup (JSON)';
+  String get exportBackupTitle => 'लोकल बैकअप निर्यात (JSON)';
 
   @override
-  String get exportBackupSubtitle =>
-      'Copy or share your complete offline database';
+  String get exportBackupSubtitle => 'संपूर्ण ऑफलाइन डेटा कॉपी वा शेयर करू';
 
   @override
-  String get restoreBackupTitle => 'Restore from Backup (JSON)';
+  String get restoreBackupTitle => 'बैकअप सँ पुनर्स्थापित करू (JSON)';
 
   @override
-  String get restoreBackupSubtitle =>
-      'Paste a previously exported Vaddi Pro JSON backup';
+  String get restoreBackupSubtitle => 'पहिने निर्यात कएल JSON पेस्ट करू';
 
   @override
-  String get privacyNoticeTitle => 'Privacy & Legal Notice';
+  String get privacyNoticeTitle => 'गोपनीयता आ कानूनी सूचना';
 
   @override
   String get privacyNoticeSubtitle =>
-      'Vaddi Pro is an offline personal record-keeping & calculator tool. No personal financial data leaves your device.';
+      'Vaddi Pro एकटा ऑफलाइन व्यक्तिगत खाता आ कैलकुलेटर अछि।';
 
   @override
-  String get saveCalculation => 'Save Calculation';
+  String get saveCalculation => 'गणना सहेजू';
 
   @override
-  String get savedCalculations => 'Saved Calculations';
+  String get savedCalculations => 'सहेजल गणना';
 
   @override
-  String get exportPdfTitle => 'Export Ledger Statement (PDF)';
+  String get exportPdfTitle => 'खाता विवरण (PDF)';
 
   @override
-  String get exportPdfSubtitle =>
-      'Print or save complete customer & balance summary';
+  String get exportPdfSubtitle => 'ग्राहक आ बकाया सारांश प्रिंट करू';
 
   @override
-  String get exportCsvTitle => 'Export Ledger (CSV)';
+  String get exportCsvTitle => 'खाता निर्यात (CSV)';
 
   @override
-  String get exportCsvSubtitle => 'Share or copy spreadsheet-ready CSV data';
+  String get exportCsvSubtitle => 'CSV डेटा शेयर वा कॉपी करू';
 
   @override
-  String get promissoryNoteTitle => 'Promissory Note (Template PDF)';
+  String get promissoryNoteTitle => 'वचन पत्र (नमुना PDF)';
 
   @override
-  String get promissoryNoteSubtitle =>
-      'Generate printable agreement template (non-legal)';
+  String get promissoryNoteSubtitle => 'प्रिंट करबा योग्य अनुबंध नमुना';
 
   @override
-  String get portfolioBreakdown => 'Portfolio Breakdown';
+  String get portfolioBreakdown => 'पोर्टफोलियो विवरण';
 
   @override
-  String get enterPinToUnlock => 'Enter PIN to Unlock';
+  String get enterPinToUnlock => 'खोलबाक लेल पिन लिखू';
 
   @override
-  String get unlock => 'Unlock';
+  String get unlock => 'खोलू';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'रद्द';
 
   @override
-  String get save => 'Save';
+  String get save => 'सहेजू';
 
   @override
-  String get close => 'Close';
+  String get close => 'बन्द';
+
+  @override
+  String get themePreset => 'थीम शैली';
+
+  @override
+  String get hideFinancialAmounts => 'राशि नुकाउ';
+
+  @override
+  String get clearAllLocalData => 'सभ लोकल डेटा हटाउ';
+
+  @override
+  String get clearAllLocalDataSubtitle => 'सभ ग्राहक, खाता आ भुगतान हटाउ';
+
+  @override
+  String get clearAllDialogTitle => 'सभ लोकल डेटा हटाबी?';
+
+  @override
+  String get clearAllDialogBody =>
+      'एहि डिवाइस सँ सभ ग्राहक, खाता आ भुगतान स्थायी रूप सँ मिट जाएत।';
+
+  @override
+  String get deleteAll => 'सभ हटाउ';
+
+  @override
+  String get allLocalDataCleared => 'सभ लोकल डेटा हटा देल गेल।';
+
+  @override
+  String get restore => 'पुनर्स्थापित';
+
+  @override
+  String get backupCopiedShared => 'बैकअप JSON कॉपी आ शेयर कएल गेल।';
+
+  @override
+  String get invalidBackupJson => 'अमान्य बैकअप JSON प्रारूप।';
+
+  @override
+  String restoredCountMessage(int customers, int entries) {
+    return '$customers ग्राहक आ $entries प्रविष्टि पुनर्स्थापित भेल।';
+  }
+
+  @override
+  String get incorrectPin => 'गलत पिन';
+
+  @override
+  String get offlineStatus => 'ऑफलाइन';
+
+  @override
+  String get recentCustomers => 'हालक ग्राहक';
+
+  @override
+  String get upcomingReminders => 'आगाँक तिथि';
+
+  @override
+  String get givenLabel => 'देल गेल';
+
+  @override
+  String get takenLabel => 'लेल गेल';
+
+  @override
+  String get activeLabel => 'सक्रिय';
+
+  @override
+  String get settledLabel => 'निपटारा';
+
+  @override
+  String get overdueLabel => 'समय बीतल';
+
+  @override
+  String get dueSoonLabel => 'जल्दी';
+
+  @override
+  String get deleteLabel => 'हटाउ';
+
+  @override
+  String get shareLabel => 'शेयर';
+
+  @override
+  String get doneLabel => 'सम्पन्न';
+
+  @override
+  String get backLabel => 'पाछाँ';
+
+  @override
+  String get calculationSaved => 'गणना सहेजल गेल।';
+
+  @override
+  String get noSavedCalculations => 'अखन धरि कोनो सहेजल गणना नहि अछि।';
+
+  @override
+  String get calculationTitleHint => 'शीर्षक';
+
+  @override
+  String get entriesTab => 'प्रविष्टि';
+
+  @override
+  String get customersTab => 'ग्राहक';
+
+  @override
+  String get addEntry => 'प्रविष्टि जोड़ू';
+
+  @override
+  String get addCustomer => 'ग्राहक जोड़ू';
+
+  @override
+  String get searchHint => 'ग्राहक वा फोन खोजू...';
+
+  @override
+  String get newCustomerTitle => 'नव ग्राहक';
+
+  @override
+  String get editCustomerTitle => 'ग्राहक संपादन';
+
+  @override
+  String get fullNameRequired => 'पूरा नाम *';
+
+  @override
+  String get phoneNumberLabel => 'फोन नंबर';
+
+  @override
+  String get addressLabel => 'पता';
+
+  @override
+  String get notesOptionalLabel => 'नोट्स (वैकल्पिक)';
+
+  @override
+  String get newLedgerEntryTitle => 'नव खाता प्रविष्टि';
+
+  @override
+  String get customerLabel => 'ग्राहक';
+
+  @override
+  String get ledgerBookLabel => 'खाता बही';
+
+  @override
+  String get viewAndSettle => 'देखू आ निपटारा करू';
+
+  @override
+  String get deleteEntryTitle => 'प्रविष्टि हटाबी?';
+
+  @override
+  String get deleteEntryBody => 'ई प्रविष्टि आ एकर सभ भुगतान मिट जाएत।';
+
+  @override
+  String get deleteCustomerTitle => 'ग्राहक हटाबी?';
+
+  @override
+  String deleteCustomerBody(String name) {
+    return 'की अहाँ $name केँ हटाबय चाहैत छी?';
+  }
+
+  @override
+  String get cannotDeleteCustomerWithEntries =>
+      'प्रविष्टि वला ग्राहक नहि हटाएल जा सकैत।';
+
+  @override
+  String get partialPayment => 'आंशिक भुगतान';
+
+  @override
+  String get fullSettle => 'पूर्ण निपटारा';
+
+  @override
+  String get recordPaymentTitle => 'भुगतान लिखू';
+
+  @override
+  String get reviewConfirmPaymentTitle => 'भुगतान जाँच आ पुष्टि करू';
+
+  @override
+  String get paymentAmountLabel => 'भुगतान राशि (₹)';
+
+  @override
+  String get paymentMethodLabel => 'तरीका';
+
+  @override
+  String get methodCash => 'नकद';
+
+  @override
+  String get methodUpi => 'UPI';
+
+  @override
+  String get methodBankTransfer => 'बैंक ट्रांसफर';
+
+  @override
+  String get allocationRuleLabel => 'बँटवारा नियम';
+
+  @override
+  String get ruleInterestFirst => 'पहिने सूद';
+
+  @override
+  String get rulePrincipalFirst => 'पहिने मूलधन';
+
+  @override
+  String get ruleProportional => 'आनुपातिक';
+
+  @override
+  String get confirmPayment => 'भुगतान पुष्टि करू';
+
+  @override
+  String get reviewLabel => 'जाँचू';
+
+  @override
+  String get paymentRecordedTitle => 'भुगतान लिखल गेल';
+
+  @override
+  String get shareReceipt => 'रसीद शेयर करू';
+
+  @override
+  String get noPaymentsYet => 'अखन धरि कोनो भुगतान नहि अछि।';
+
+  @override
+  String get deletePaymentTitle => 'भुगतान हटाबी?';
+
+  @override
+  String get csvCopiedShared => 'CSV कॉपी आ शेयर कएल गेल।';
+
+  @override
+  String get generatePdf => 'PDF बनाउ';
+
+  @override
+  String get lenderNameLabel => 'ऋणदाताक नाम';
+
+  @override
+  String get borrowerNameLabel => 'ऋणीक नाम';
+
+  @override
+  String get interestTermsLabel => 'सूद शर्त';
+
+  @override
+  String get repaymentTermsLabel => 'वापसी शर्त';
 }

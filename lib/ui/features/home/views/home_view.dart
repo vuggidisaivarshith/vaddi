@@ -141,7 +141,7 @@ class HomeView extends ConsumerWidget {
               if (recentCustomers.isNotEmpty) ...[
                 const SizedBox(height: 20),
                 Text(
-                  'Recent Customers',
+                  l10n.recentCustomers,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -174,7 +174,7 @@ class HomeView extends ConsumerWidget {
               if (reminders.isNotEmpty) ...[
                 const SizedBox(height: 20),
                 Text(
-                  'Upcoming Reminders',
+                  l10n.upcomingReminders,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -193,8 +193,8 @@ class HomeView extends ConsumerWidget {
                         children: [
                           StatusBadge(
                             label: r.urgency == ReminderUrgency.overdue
-                                ? 'Overdue'
-                                : 'Due Soon',
+                                ? l10n.overdueLabel
+                                : l10n.dueSoonLabel,
                             icon: r.urgency == ReminderUrgency.overdue
                                 ? Icons.warning_amber_rounded
                                 : Icons.schedule,
@@ -276,8 +276,8 @@ class HomeView extends ConsumerWidget {
                         children: [
                           StatusBadge(
                             label: entry.direction == LedgerDirection.given
-                                ? 'Given'
-                                : 'Taken',
+                                ? l10n.givenLabel
+                                : l10n.takenLabel,
                             icon: entry.direction == LedgerDirection.given
                                 ? Icons.arrow_upward
                                 : Icons.arrow_downward,

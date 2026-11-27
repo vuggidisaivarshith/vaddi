@@ -9,7 +9,7 @@ void main() {
   group('SettlementService', () {
     const service = SettlementService();
 
-    LedgerEntry sampleEntry() => LedgerEntry(
+    LedgerEntry sampleEntry({DateTime? startDate}) => LedgerEntry(
           id: 'entry-1',
           customerId: 'cust-1',
           direction: LedgerDirection.given,
@@ -17,7 +17,7 @@ void main() {
           rate: Decimal.parse('2'),
           rateUnit: RateUnit.per100PerMonth,
           interestType: InterestType.villageVaddi,
-          startDate: DateTime(2025, 1, 1),
+          startDate: startDate ?? DateTime(2025, 1, 1),
           createdAt: DateTime(2025, 1, 1),
           updatedAt: DateTime(2025, 1, 1),
         );
@@ -33,6 +33,7 @@ void main() {
 
         expect(allocation.toInterest, Decimal.parse('24000.00'));
         expect(allocation.toPrincipal, Decimal.parse('6000.00'));
+        expect(allocation.advanceAmount, Decimal.zero);
       });
 
       test('principalFirst pays principal before accrued interest', () {
@@ -45,6 +46,7 @@ void main() {
 
         expect(allocation.toPrincipal, Decimal.parse('30000.00'));
         expect(allocation.toInterest, Decimal.parse('0.00'));
+        expect(allocation.advanceAmount, Decimal.zero);
       });
 
       test('proportional splits payment accurately and preserves sum', () {
@@ -55,13 +57,38 @@ void main() {
           rule: PaymentAllocationRule.proportional,
         );
 
-        // 20k / 100k = 20% to interest -> 2000.00, 8000.00 to principal
         expect(allocation.toInterest, Decimal.parse('2000.00'));
         expect(allocation.toPrincipal, Decimal.parse('8000.00'));
         expect(
-          allocation.toInterest + allocation.toPrincipal,
+          allocation.toInterest + allocation.toPrincipal + allocation.advanceAmount,
           Decimal.parse('10000.00'),
         );
+      });
+
+      test('rejects overpayment by default', () {
+        expect(
+          () => service.allocatePayment(
+            paymentAmount: Decimal.parse('125000'),
+            remainingInterest: Decimal.parse('24000'),
+            remainingPrincipal: Decimal.parse('100000'),
+            rule: PaymentAllocationRule.interestFirst,
+          ),
+          throwsArgumentError,
+        );
+      });
+
+      test('allowAdvance caps principal & interest and tracks advanceAmount', () {
+        final allocation = service.allocatePayment(
+          paymentAmount: Decimal.parse('130000'),
+          remainingInterest: Decimal.parse('24000'),
+          remainingPrincipal: Decimal.parse('100000'),
+          rule: PaymentAllocationRule.interestFirst,
+          overpaymentPolicy: OverpaymentPolicy.allowAdvance,
+        );
+
+        expect(allocation.toInterest, Decimal.parse('24000.00'));
+        expect(allocation.toPrincipal, Decimal.parse('100000.00'));
+        expect(allocation.advanceAmount, Decimal.parse('6000.00'));
       });
 
       test('throws ArgumentError on non-positive payment', () {
@@ -77,20 +104,23 @@ void main() {
       });
     });
 
-    group('calculateSettlement', () {
-      test('computes remaining principal, interest, and final settlement', () {
-        final entry = sampleEntry();
+    group('event-based historical accrual', () {
+      test('accrues interest on reduced principal after mid-term payment', () {
+        final entry = sampleEntry(startDate: DateTime(2025, 1, 1));
+        // On 2025-07-01 (6 months): interest = 100000 * 2% * 6 = 12000.
+        // Borrower pays 62000 (12000 interest + 50000 principal), leaving 50000 principal.
+        // From 2025-07-01 to 2026-01-01 (6 months): interest on 50000 = 50000 * 2% * 6 = 6000.
         final payments = [
           PaymentRecord(
             id: 'pay-1',
             ledgerEntryId: entry.id,
-            amount: Decimal.parse('30000'),
-            paymentDate: DateTime(2026, 1, 1),
+            amount: Decimal.parse('62000'),
+            paymentDate: DateTime(2025, 7, 1),
             method: PaymentMethod.upi,
             allocationRule: PaymentAllocationRule.interestFirst,
-            allocatedToInterest: Decimal.parse('24000'),
-            allocatedToPrincipal: Decimal.parse('6000'),
-            createdAt: DateTime(2026, 1, 1),
+            allocatedToInterest: Decimal.parse('12000'),
+            allocatedToPrincipal: Decimal.parse('50000'),
+            createdAt: DateTime(2025, 7, 1),
           ),
         ];
 
@@ -100,13 +130,63 @@ void main() {
           asOfDate: DateTime(2026, 1, 1),
         );
 
-        expect(summary.originalPrincipal, Decimal.parse('100000.00'));
+        expect(summary.accruedInterest, Decimal.parse('18000.00'));
+        expect(summary.interestPaid, Decimal.parse('12000.00'));
+        expect(summary.principalPaid, Decimal.parse('50000.00'));
+        expect(summary.remainingPrincipal, Decimal.parse('50000.00'));
+        expect(summary.remainingInterest, Decimal.parse('6000.00'));
+        expect(summary.finalSettlementAmount, Decimal.parse('56000.00'));
+      });
+
+      test('excludes reversed payments from historical accrual', () {
+        final entry = sampleEntry(startDate: DateTime(2025, 1, 1));
+        final reversedPayment = PaymentRecord(
+          id: 'pay-rev',
+          ledgerEntryId: entry.id,
+          amount: Decimal.parse('62000'),
+          paymentDate: DateTime(2025, 7, 1),
+          method: PaymentMethod.cash,
+          allocationRule: PaymentAllocationRule.interestFirst,
+          allocatedToInterest: Decimal.parse('12000'),
+          allocatedToPrincipal: Decimal.parse('50000'),
+          isReversed: true,
+          createdAt: DateTime(2025, 7, 1),
+        );
+
+        final summary = service.calculateSettlement(
+          entry: entry,
+          payments: [reversedPayment],
+          asOfDate: DateTime(2026, 1, 1),
+        );
+
         expect(summary.accruedInterest, Decimal.parse('24000.00'));
-        expect(summary.interestPaid, Decimal.parse('24000.00'));
-        expect(summary.principalPaid, Decimal.parse('6000.00'));
-        expect(summary.remainingPrincipal, Decimal.parse('94000.00'));
-        expect(summary.remainingInterest, Decimal.parse('0.00'));
-        expect(summary.finalSettlementAmount, Decimal.parse('94000.00'));
+        expect(summary.remainingPrincipal, Decimal.parse('100000.00'));
+        expect(summary.finalSettlementAmount, Decimal.parse('124000.00'));
+      });
+
+      test('ignores future-dated payments when calculating as of earlier date', () {
+        final entry = sampleEntry(startDate: DateTime(2025, 1, 1));
+        final futurePayment = PaymentRecord(
+          id: 'pay-fut',
+          ledgerEntryId: entry.id,
+          amount: Decimal.parse('30000'),
+          paymentDate: DateTime(2026, 6, 1),
+          method: PaymentMethod.bankTransfer,
+          allocationRule: PaymentAllocationRule.interestFirst,
+          allocatedToInterest: Decimal.parse('24000'),
+          allocatedToPrincipal: Decimal.parse('6000'),
+          createdAt: DateTime(2026, 6, 1),
+        );
+
+        final summary = service.calculateSettlement(
+          entry: entry,
+          payments: [futurePayment],
+          asOfDate: DateTime(2026, 1, 1),
+        );
+
+        expect(summary.remainingPrincipal, Decimal.parse('100000.00'));
+        expect(summary.remainingInterest, Decimal.parse('24000.00'));
+        expect(summary.finalSettlementAmount, Decimal.parse('124000.00'));
       });
     });
   });

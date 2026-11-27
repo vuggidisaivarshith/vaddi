@@ -260,4 +260,234 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get close => 'बंद करें';
+
+  @override
+  String get themePreset => 'थीम शैली';
+
+  @override
+  String get hideFinancialAmounts => 'राशि छिपाएं';
+
+  @override
+  String get clearAllLocalData => 'सभी लोकल डेटा हटाएं';
+
+  @override
+  String get clearAllLocalDataSubtitle =>
+      'सभी ग्राहक, खाते, भुगतान, लॉग और सहेजी गई गणनाएं हटाएं';
+
+  @override
+  String get clearAllDialogTitle => 'सभी लोकल डेटा हटाएं?';
+
+  @override
+  String get clearAllDialogBody =>
+      'यह इस डिवाइस से सभी ग्राहकों, खाता प्रविष्टियों, भुगतानों और सहेजी गई गणनाओं को स्थायी रूप से हटा देगा।';
+
+  @override
+  String get deleteAll => 'सभी हटाएं';
+
+  @override
+  String get allLocalDataCleared => 'सभी लोकल खाता डेटा हटा दिया गया।';
+
+  @override
+  String get restore => 'पुनर्स्थापित करें';
+
+  @override
+  String get backupCopiedShared => 'बैकअप JSON कॉपी और शेयर किया गया।';
+
+  @override
+  String get invalidBackupJson => 'अमान्य बैकअप JSON प्रारूप।';
+
+  @override
+  String restoredCountMessage(int customers, int entries) {
+    return '$customers ग्राहक और $entries प्रविष्टियाँ पुनर्स्थापित की गईं।';
+  }
+
+  @override
+  String get incorrectPin => 'गलत पिन';
+
+  @override
+  String get offlineStatus => 'ऑफ़लाइन';
+
+  @override
+  String get recentCustomers => 'हाल के ग्राहक';
+
+  @override
+  String get upcomingReminders => 'आगामी देय तिथियाँ';
+
+  @override
+  String get givenLabel => 'दिया गया';
+
+  @override
+  String get takenLabel => 'लिया गया';
+
+  @override
+  String get activeLabel => 'सक्रिय';
+
+  @override
+  String get settledLabel => 'निपटान पूर्ण';
+
+  @override
+  String get overdueLabel => 'अतिदेय';
+
+  @override
+  String get dueSoonLabel => 'शीघ्र देय';
+
+  @override
+  String get deleteLabel => 'हटाएं';
+
+  @override
+  String get shareLabel => 'शेयर करें';
+
+  @override
+  String get doneLabel => 'पूर्ण';
+
+  @override
+  String get backLabel => 'पीछे';
+
+  @override
+  String get calculationSaved => 'गणना सहेजी गई।';
+
+  @override
+  String get noSavedCalculations => 'अभी तक कोई सहेजी गई गणना नहीं है।';
+
+  @override
+  String get calculationTitleHint => 'शीर्षक (जैसे प्लॉट एडवांस)';
+
+  @override
+  String get entriesTab => 'प्रविष्टियाँ';
+
+  @override
+  String get customersTab => 'ग्राहक';
+
+  @override
+  String get addEntry => 'प्रविष्टि जोड़ें';
+
+  @override
+  String get addCustomer => 'ग्राहक जोड़ें';
+
+  @override
+  String get searchHint => 'ग्राहक, फ़ोन या नोट्स खोजें...';
+
+  @override
+  String get newCustomerTitle => 'नया ग्राहक';
+
+  @override
+  String get editCustomerTitle => 'ग्राहक संपादित करें';
+
+  @override
+  String get fullNameRequired => 'पूरा नाम *';
+
+  @override
+  String get phoneNumberLabel => 'फ़ोन नंबर';
+
+  @override
+  String get addressLabel => 'पता';
+
+  @override
+  String get notesOptionalLabel => 'नोट्स (वैकल्पिक)';
+
+  @override
+  String get newLedgerEntryTitle => 'नई खाता प्रविष्टि';
+
+  @override
+  String get customerLabel => 'ग्राहक';
+
+  @override
+  String get ledgerBookLabel => 'खाता बही (जैसे व्यक्तिगत, व्यापार)';
+
+  @override
+  String get viewAndSettle => 'देखें और निपटान करें';
+
+  @override
+  String get deleteEntryTitle => 'प्रविष्टि हटाएं?';
+
+  @override
+  String get deleteEntryBody =>
+      'यह इस खाता प्रविष्टि और इसके सभी भुगतानों को हटा देगा।';
+
+  @override
+  String get deleteCustomerTitle => 'ग्राहक हटाएं?';
+
+  @override
+  String deleteCustomerBody(String name) {
+    return 'क्या आप वाकई $name को हटाना चाहते हैं?';
+  }
+
+  @override
+  String get cannotDeleteCustomerWithEntries =>
+      'मौजूदा खाता प्रविष्टियों वाले ग्राहक को हटाया नहीं जा सकता।';
+
+  @override
+  String get partialPayment => 'आंशिक भुगतान';
+
+  @override
+  String get fullSettle => 'पूर्ण निपटान';
+
+  @override
+  String get recordPaymentTitle => 'भुगतान दर्ज करें';
+
+  @override
+  String get reviewConfirmPaymentTitle => 'भुगतान की समीक्षा और पुष्टि करें';
+
+  @override
+  String get paymentAmountLabel => 'भुगतान राशि (₹)';
+
+  @override
+  String get paymentMethodLabel => 'माध्यम';
+
+  @override
+  String get methodCash => 'नकद';
+
+  @override
+  String get methodUpi => 'यूपीआई (UPI)';
+
+  @override
+  String get methodBankTransfer => 'बैंक ट्रांसफर';
+
+  @override
+  String get allocationRuleLabel => 'समायोजन नियम';
+
+  @override
+  String get ruleInterestFirst => 'पहले ब्याज';
+
+  @override
+  String get rulePrincipalFirst => 'पहले मूलधन';
+
+  @override
+  String get ruleProportional => 'आनुपातिक';
+
+  @override
+  String get confirmPayment => 'भुगतान की पुष्टि करें';
+
+  @override
+  String get reviewLabel => 'समीक्षा करें';
+
+  @override
+  String get paymentRecordedTitle => 'भुगतान दर्ज हुआ';
+
+  @override
+  String get shareReceipt => 'रसीद शेयर करें';
+
+  @override
+  String get noPaymentsYet => 'अभी तक कोई भुगतान दर्ज नहीं है।';
+
+  @override
+  String get deletePaymentTitle => 'भुगतान हटाएं?';
+
+  @override
+  String get csvCopiedShared => 'CSV क्लिपबोर्ड पर कॉपी और शेयर किया गया।';
+
+  @override
+  String get generatePdf => 'PDF बनाएं';
+
+  @override
+  String get lenderNameLabel => 'ऋणदाता का नाम';
+
+  @override
+  String get borrowerNameLabel => 'उधारकर्ता का नाम';
+
+  @override
+  String get interestTermsLabel => 'ब्याज की शर्तें';
+
+  @override
+  String get repaymentTermsLabel => 'चुकौती की शर्तें';
 }

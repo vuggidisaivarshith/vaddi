@@ -464,40 +464,49 @@ class LedgerDetailView extends ConsumerWidget {
                   }
 
                   // Persist to database BEFORE showing success animation.
-                  final record = await notifier.recordPayment(
-                    entry: entry,
-                    amount: amount,
-                    paymentDate: paymentDate,
-                    method: method,
-                    allocationRule: rule,
-                    notes: notesController.text,
-                  );
-                  final updatedSummary = notifier.settlementForEntry(entry);
-                  HapticFeedback.mediumImpact();
-
-                  if (dialogContext.mounted) {
-                    Navigator.of(dialogContext).pop();
-                  }
-                  if (context.mounted) {
-                    await showDialog<void>(
-                      context: context,
-                      builder: (_) => PaymentSuccessDialog(
-                        amountFormatted: AppFormatters.currency(record.amount),
-                        remainingFormatted: AppFormatters.currency(
-                          updatedSummary.finalSettlementAmount,
-                        ),
-                        onShareReceipt: () {
-                          final receipt =
-                              'Vaddi Pro Payment Receipt\n'
-                              'Amount Paid: ${AppFormatters.currency(record.amount)}\n'
-                              'Method: ${record.method.name.toUpperCase()}\n'
-                              'Interest Paid: ${AppFormatters.currency(record.allocatedToInterest)}\n'
-                              'Principal Paid: ${AppFormatters.currency(record.allocatedToPrincipal)}\n'
-                              'Remaining Balance: ${AppFormatters.currency(updatedSummary.finalSettlementAmount)}';
-                          Share.share(receipt, subject: 'Payment Receipt');
-                        },
-                      ),
+                  try {
+                    final record = await notifier.recordPayment(
+                      entry: entry,
+                      amount: amount,
+                      paymentDate: paymentDate,
+                      method: method,
+                      allocationRule: rule,
+                      notes: notesController.text,
                     );
+                    final updatedSummary = notifier.settlementForEntry(entry);
+                    HapticFeedback.mediumImpact();
+
+                    if (dialogContext.mounted) {
+                      Navigator.of(dialogContext).pop();
+                    }
+                    if (context.mounted) {
+                      await showDialog<void>(
+                        context: context,
+                        builder: (_) => PaymentSuccessDialog(
+                          amountFormatted:
+                              AppFormatters.currency(record.amount),
+                          remainingFormatted: AppFormatters.currency(
+                            updatedSummary.finalSettlementAmount,
+                          ),
+                          onShareReceipt: () {
+                            final receipt =
+                                'Vaddi Pro Payment Receipt\n'
+                                'Amount Paid: ${AppFormatters.currency(record.amount)}\n'
+                                'Method: ${record.method.name.toUpperCase()}\n'
+                                'Interest Paid: ${AppFormatters.currency(record.allocatedToInterest)}\n'
+                                'Principal Paid: ${AppFormatters.currency(record.allocatedToPrincipal)}\n'
+                                'Remaining Balance: ${AppFormatters.currency(updatedSummary.finalSettlementAmount)}';
+                            Share.share(receipt, subject: 'Payment Receipt');
+                          },
+                        ),
+                      );
+                    }
+                  } on ArgumentError catch (err) {
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(err.message.toString())),
+                      );
+                    }
                   }
                 },
                 child: Text(reviewing ? 'Confirm Payment' : 'Review'),

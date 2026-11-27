@@ -50,9 +50,9 @@ class _LedgerViewState extends ConsumerState<LedgerView>
         title: Text(l10n.navLedger),
         bottom: TabBar(
           controller: _tabController,
-          tabs: const [
-            Tab(text: 'Entries'),
-            Tab(text: 'Customers'),
+          tabs: [
+            Tab(text: l10n.entriesTab),
+            Tab(text: l10n.customersTab),
           ],
         ),
       ),
@@ -68,7 +68,7 @@ class _LedgerViewState extends ConsumerState<LedgerView>
         label: AnimatedBuilder(
           animation: _tabController,
           builder: (context, _) => Text(
-            _tabController.index == 1 ? 'Add Customer' : 'Add Entry',
+            _tabController.index == 1 ? l10n.addCustomer : l10n.addEntry,
           ),
         ),
       ),
@@ -79,9 +79,9 @@ class _LedgerViewState extends ConsumerState<LedgerView>
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                   child: TextField(
-                    decoration: const InputDecoration(
-                      hintText: 'Search customer, phone, or notes...',
-                      prefixIcon: Icon(Icons.search),
+                    decoration: InputDecoration(
+                      hintText: l10n.searchHint,
+                      prefixIcon: const Icon(Icons.search),
                     ),
                     onChanged: (v) =>
                         setState(() => _searchQuery = v.trim().toLowerCase()),
@@ -197,6 +197,7 @@ class _LedgerViewState extends ConsumerState<LedgerView>
                         entry.expectedSettlementDate != null &&
                         entry.expectedSettlementDate!.isBefore(DateTime.now());
 
+                    final l10n = AppLocalizations.of(context)!;
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: Card(
@@ -204,7 +205,7 @@ class _LedgerViewState extends ConsumerState<LedgerView>
                           shape: const Border(),
                           collapsedShape: const Border(),
                           leading: StatusBadge(
-                            label: isGiven ? 'Given' : 'Taken',
+                            label: isGiven ? l10n.givenLabel : l10n.takenLabel,
                             icon: isGiven
                                 ? Icons.arrow_upward
                                 : Icons.arrow_downward,
@@ -213,7 +214,7 @@ class _LedgerViewState extends ConsumerState<LedgerView>
                                 : (semantic?.warning ?? Colors.deepOrange),
                           ),
                           title: Text(
-                            customer?.name ?? 'Unknown Customer',
+                            customer?.name ?? l10n.customerLabel,
                             style: const TextStyle(fontWeight: FontWeight.w600),
                           ),
                           subtitle: Padding(
@@ -222,10 +223,10 @@ class _LedgerViewState extends ConsumerState<LedgerView>
                               children: [
                                 StatusBadge(
                                   label: entry.status == LedgerStatus.settled
-                                      ? 'Settled'
+                                      ? l10n.settledLabel
                                       : isOverdue
-                                          ? 'Overdue'
-                                          : 'Active',
+                                          ? l10n.overdueLabel
+                                          : l10n.activeLabel,
                                   icon: entry.status == LedgerStatus.settled
                                       ? Icons.check_circle_outline
                                       : isOverdue
@@ -292,12 +293,12 @@ class _LedgerViewState extends ConsumerState<LedgerView>
                                           onPressed: () => context
                                               .go('/ledger/entry/${entry.id}'),
                                           icon: const Icon(Icons.open_in_new),
-                                          label: const Text('View & Settle'),
+                                          label: Text(l10n.viewAndSettle),
                                         ),
                                       ),
                                       const SizedBox(width: 8),
                                       IconButton.outlined(
-                                        tooltip: 'Delete Entry',
+                                        tooltip: l10n.deleteLabel,
                                         icon: const Icon(Icons.delete_outline),
                                         onPressed: () async {
                                           final confirmed =
@@ -306,22 +307,21 @@ class _LedgerViewState extends ConsumerState<LedgerView>
                                             builder: (dialogContext) =>
                                                 AlertDialog(
                                               title:
-                                                  const Text('Delete Entry?'),
-                                              content: const Text(
-                                                'This will delete this ledger entry and all its recorded payments.',
-                                              ),
+                                                  Text(l10n.deleteEntryTitle),
+                                              content:
+                                                  Text(l10n.deleteEntryBody),
                                               actions: [
                                                 TextButton(
                                                   onPressed: () =>
                                                       Navigator.of(dialogContext)
                                                           .pop(false),
-                                                  child: const Text('Cancel'),
+                                                  child: Text(l10n.cancel),
                                                 ),
                                                 FilledButton(
                                                   onPressed: () =>
                                                       Navigator.of(dialogContext)
                                                           .pop(true),
-                                                  child: const Text('Delete'),
+                                                  child: Text(l10n.deleteLabel),
                                                 ),
                                               ],
                                             ),
@@ -438,6 +438,7 @@ class _LedgerViewState extends ConsumerState<LedgerView>
     BuildContext context,
     LedgerNotifier notifier,
   ) async {
+    final l10n = AppLocalizations.of(context)!;
     final nameController = TextEditingController();
     final phoneController = TextEditingController();
     final addressController = TextEditingController();
@@ -447,32 +448,30 @@ class _LedgerViewState extends ConsumerState<LedgerView>
     await showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('New Customer'),
+        title: Text(l10n.newCustomerTitle),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
                 controller: nameController,
-                decoration: const InputDecoration(labelText: 'Full Name *'),
+                decoration: InputDecoration(labelText: l10n.fullNameRequired),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: phoneController,
                 keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(labelText: 'Phone Number'),
+                decoration: InputDecoration(labelText: l10n.phoneNumberLabel),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: addressController,
-                decoration:
-                    const InputDecoration(labelText: 'Address (optional)'),
+                decoration: InputDecoration(labelText: l10n.addressLabel),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: notesController,
-                decoration:
-                    const InputDecoration(labelText: 'Notes (optional)'),
+                decoration: InputDecoration(labelText: l10n.notesOptionalLabel),
               ),
             ],
           ),
@@ -480,7 +479,7 @@ class _LedgerViewState extends ConsumerState<LedgerView>
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () async {
@@ -495,7 +494,7 @@ class _LedgerViewState extends ConsumerState<LedgerView>
                 Navigator.of(dialogContext).pop();
               }
             },
-            child: const Text('Save'),
+            child: Text(l10n.save),
           ),
         ],
       ),

@@ -75,12 +75,12 @@ class _PinLockOverlayState extends ConsumerState<_PinLockOverlay> {
     super.dispose();
   }
 
-  void _attemptUnlock() {
+  void _attemptUnlock(AppLocalizations l10n) {
     final ok = ref
         .read(appSettingsProvider.notifier)
         .unlock(_pinController.text.trim());
     if (!ok) {
-      setState(() => _error = 'Incorrect PIN');
+      setState(() => _error = l10n.incorrectPin);
     }
   }
 
@@ -114,11 +114,11 @@ class _PinLockOverlayState extends ConsumerState<_PinLockOverlay> {
                       labelText: l10n.appPinLock,
                       errorText: _error,
                     ),
-                    onSubmitted: (_) => _attemptUnlock(),
+                    onSubmitted: (_) => _attemptUnlock(l10n),
                   ),
                   const SizedBox(height: 12),
                   FilledButton(
-                    onPressed: _attemptUnlock,
+                    onPressed: () => _attemptUnlock(l10n),
                     child: Text(l10n.unlock),
                   ),
                 ],

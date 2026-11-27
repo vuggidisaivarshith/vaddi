@@ -625,6 +625,450 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
+
+  /// No description provided for @themePreset.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme Preset'**
+  String get themePreset;
+
+  /// No description provided for @hideFinancialAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide Financial Amounts'**
+  String get hideFinancialAmounts;
+
+  /// No description provided for @clearAllLocalData.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All Local Data'**
+  String get clearAllLocalData;
+
+  /// No description provided for @clearAllLocalDataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all customers, entries, payments, logs, and saved calculations'**
+  String get clearAllLocalDataSubtitle;
+
+  /// No description provided for @clearAllDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All Local Data?'**
+  String get clearAllDialogTitle;
+
+  /// No description provided for @clearAllDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete all customers, ledger entries, payments, audit logs, and saved calculations from this device.'**
+  String get clearAllDialogBody;
+
+  /// No description provided for @deleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete All'**
+  String get deleteAll;
+
+  /// No description provided for @allLocalDataCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'All local ledger data cleared.'**
+  String get allLocalDataCleared;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @backupCopiedShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup JSON copied & shared.'**
+  String get backupCopiedShared;
+
+  /// No description provided for @invalidBackupJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid backup JSON format.'**
+  String get invalidBackupJson;
+
+  /// No description provided for @restoredCountMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored {customers} customers and {entries} entries.'**
+  String restoredCountMessage(int customers, int entries);
+
+  /// No description provided for @incorrectPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect PIN'**
+  String get incorrectPin;
+
+  /// No description provided for @offlineStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get offlineStatus;
+
+  /// No description provided for @recentCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Customers'**
+  String get recentCustomers;
+
+  /// No description provided for @upcomingReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Reminders'**
+  String get upcomingReminders;
+
+  /// No description provided for @givenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Given'**
+  String get givenLabel;
+
+  /// No description provided for @takenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get takenLabel;
+
+  /// No description provided for @activeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get activeLabel;
+
+  /// No description provided for @settledLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get settledLabel;
+
+  /// No description provided for @overdueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get overdueLabel;
+
+  /// No description provided for @dueSoonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Soon'**
+  String get dueSoonLabel;
+
+  /// No description provided for @deleteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteLabel;
+
+  /// No description provided for @shareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareLabel;
+
+  /// No description provided for @doneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get doneLabel;
+
+  /// No description provided for @backLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backLabel;
+
+  /// No description provided for @calculationSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation saved.'**
+  String get calculationSaved;
+
+  /// No description provided for @noSavedCalculations.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved calculations yet.'**
+  String get noSavedCalculations;
+
+  /// No description provided for @calculationTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (e.g. Plot Advance)'**
+  String get calculationTitleHint;
+
+  /// No description provided for @entriesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get entriesTab;
+
+  /// No description provided for @customersTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get customersTab;
+
+  /// No description provided for @addEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Entry'**
+  String get addEntry;
+
+  /// No description provided for @addCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Customer'**
+  String get addCustomer;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search customer, phone, or notes...'**
+  String get searchHint;
+
+  /// No description provided for @newCustomerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Customer'**
+  String get newCustomerTitle;
+
+  /// No description provided for @editCustomerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Customer'**
+  String get editCustomerTitle;
+
+  /// No description provided for @fullNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name *'**
+  String get fullNameRequired;
+
+  /// No description provided for @phoneNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumberLabel;
+
+  /// No description provided for @addressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get addressLabel;
+
+  /// No description provided for @notesOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get notesOptionalLabel;
+
+  /// No description provided for @newLedgerEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Ledger Entry'**
+  String get newLedgerEntryTitle;
+
+  /// No description provided for @customerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get customerLabel;
+
+  /// No description provided for @ledgerBookLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger Book (e.g. Personal, Business)'**
+  String get ledgerBookLabel;
+
+  /// No description provided for @viewAndSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'View & Settle'**
+  String get viewAndSettle;
+
+  /// No description provided for @deleteEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Entry?'**
+  String get deleteEntryTitle;
+
+  /// No description provided for @deleteEntryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This will delete this ledger entry and all its recorded payments.'**
+  String get deleteEntryBody;
+
+  /// No description provided for @deleteCustomerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Customer?'**
+  String get deleteCustomerTitle;
+
+  /// No description provided for @deleteCustomerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete {name}?'**
+  String deleteCustomerBody(String name);
+
+  /// No description provided for @cannotDeleteCustomerWithEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot delete customer with existing ledger entries.'**
+  String get cannotDeleteCustomerWithEntries;
+
+  /// No description provided for @partialPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial Payment'**
+  String get partialPayment;
+
+  /// No description provided for @fullSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Settle'**
+  String get fullSettle;
+
+  /// No description provided for @recordPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Payment'**
+  String get recordPaymentTitle;
+
+  /// No description provided for @reviewConfirmPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review & Confirm Payment'**
+  String get reviewConfirmPaymentTitle;
+
+  /// No description provided for @paymentAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Amount (₹)'**
+  String get paymentAmountLabel;
+
+  /// No description provided for @paymentMethodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get paymentMethodLabel;
+
+  /// No description provided for @methodCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get methodCash;
+
+  /// No description provided for @methodUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI'**
+  String get methodUpi;
+
+  /// No description provided for @methodBankTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Transfer'**
+  String get methodBankTransfer;
+
+  /// No description provided for @allocationRuleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocation Rule'**
+  String get allocationRuleLabel;
+
+  /// No description provided for @ruleInterestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest First'**
+  String get ruleInterestFirst;
+
+  /// No description provided for @rulePrincipalFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal First'**
+  String get rulePrincipalFirst;
+
+  /// No description provided for @ruleProportional.
+  ///
+  /// In en, this message translates to:
+  /// **'Proportional'**
+  String get ruleProportional;
+
+  /// No description provided for @confirmPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Payment'**
+  String get confirmPayment;
+
+  /// No description provided for @reviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewLabel;
+
+  /// No description provided for @paymentRecordedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Recorded'**
+  String get paymentRecordedTitle;
+
+  /// No description provided for @shareReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Receipt'**
+  String get shareReceipt;
+
+  /// No description provided for @noPaymentsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments recorded yet.'**
+  String get noPaymentsYet;
+
+  /// No description provided for @deletePaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Payment?'**
+  String get deletePaymentTitle;
+
+  /// No description provided for @csvCopiedShared.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV copied to clipboard & shared.'**
+  String get csvCopiedShared;
+
+  /// No description provided for @generatePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate PDF'**
+  String get generatePdf;
+
+  /// No description provided for @lenderNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lender Name'**
+  String get lenderNameLabel;
+
+  /// No description provided for @borrowerNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrower Name'**
+  String get borrowerNameLabel;
+
+  /// No description provided for @interestTermsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest Terms'**
+  String get interestTermsLabel;
+
+  /// No description provided for @repaymentTermsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayment Terms'**
+  String get repaymentTermsLabel;
 }
 
 class _AppLocalizationsDelegate

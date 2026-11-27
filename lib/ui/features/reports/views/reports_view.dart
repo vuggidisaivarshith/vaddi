@@ -81,8 +81,8 @@ class ReportsView extends ConsumerWidget {
                     await Share.share(csv, subject: 'Vaddi Pro Ledger CSV');
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('CSV copied to clipboard & shared.'),
+                        SnackBar(
+                          content: Text(l10n.csvCopiedShared),
                         ),
                       );
                     }
@@ -151,6 +151,7 @@ class ReportsView extends ConsumerWidget {
   }
 
   Future<void> _showPromissoryNoteDialog(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
     final lenderController = TextEditingController();
     final borrowerController = TextEditingController();
     final principalController = TextEditingController(text: '100000');
@@ -163,41 +164,43 @@ class ReportsView extends ConsumerWidget {
     await showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Promissory Note Template'),
+        title: Text(l10n.promissoryNoteTitle),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'Note: Generated document is a template only, not a legally validated agreement.',
-                style: TextStyle(fontSize: 12),
+              Text(
+                l10n.promissoryNoteSubtitle,
+                style: const TextStyle(fontSize: 12),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: lenderController,
-                decoration: const InputDecoration(labelText: 'Lender Name'),
+                decoration: InputDecoration(labelText: l10n.lenderNameLabel),
               ),
               const SizedBox(height: 10),
               TextField(
                 controller: borrowerController,
-                decoration: const InputDecoration(labelText: 'Borrower Name'),
+                decoration: InputDecoration(labelText: l10n.borrowerNameLabel),
               ),
               const SizedBox(height: 10),
               TextField(
                 controller: principalController,
                 keyboardType: TextInputType.number,
                 decoration:
-                    const InputDecoration(labelText: 'Principal Amount (₹)'),
+                    InputDecoration(labelText: l10n.principalAmount),
               ),
               const SizedBox(height: 10),
               TextField(
                 controller: interestController,
-                decoration: const InputDecoration(labelText: 'Interest Terms'),
+                decoration:
+                    InputDecoration(labelText: l10n.interestTermsLabel),
               ),
               const SizedBox(height: 10),
               TextField(
                 controller: repaymentController,
-                decoration: const InputDecoration(labelText: 'Repayment Terms'),
+                decoration:
+                    InputDecoration(labelText: l10n.repaymentTermsLabel),
               ),
             ],
           ),
@@ -205,7 +208,7 @@ class ReportsView extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () async {
@@ -229,7 +232,7 @@ class ReportsView extends ConsumerWidget {
                 name: 'promissory_note_template.pdf',
               );
             },
-            child: const Text('Generate PDF'),
+            child: Text(l10n.generatePdf),
           ),
         ],
       ),
@@ -265,7 +268,7 @@ class _PortfolioChartCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Portfolio Breakdown',
+              AppLocalizations.of(context)!.portfolioBreakdown,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),

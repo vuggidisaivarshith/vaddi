@@ -8,7 +8,6 @@ import 'package:share_plus/share_plus.dart';
 import 'package:vaddi_pro/domain/models/interest_models.dart';
 import 'package:vaddi_pro/ui/core/theme/app_theme.dart';
 import 'package:vaddi_pro/ui/core/utils/formatters.dart';
-import 'package:vaddi_pro/ui/core/widgets/fintech_widgets.dart';
 import 'package:vaddi_pro/ui/features/ledger/view_models/ledger_view_model.dart';
 import '../view_models/calculator_view_model.dart';
 
@@ -421,7 +420,7 @@ class _CalculatorViewState extends ConsumerState<CalculatorView> {
                     await Share.share(msg, subject: 'Vaddi Pro Calculation');
                   },
                   icon: const Icon(Icons.share_outlined),
-                  label: const Text('Share'),
+                  label: Text(l10n.shareLabel),
                 ),
               ],
             ),
@@ -435,6 +434,7 @@ class _CalculatorViewState extends ConsumerState<CalculatorView> {
     BuildContext context,
     CalculatorState state,
   ) async {
+    final l10n = AppLocalizations.of(context)!;
     final result = state.result;
     final principal = Decimal.tryParse(state.principalText.trim());
     final rate = Decimal.tryParse(state.rateText.trim());
@@ -444,17 +444,17 @@ class _CalculatorViewState extends ConsumerState<CalculatorView> {
     await showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Save Calculation'),
+        title: Text(l10n.saveCalculation),
         content: TextField(
           controller: titleController,
-          decoration: const InputDecoration(
-            labelText: 'Title (e.g. Plot Advance)',
+          decoration: InputDecoration(
+            labelText: l10n.calculationTitleHint,
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () async {
@@ -474,11 +474,11 @@ class _CalculatorViewState extends ConsumerState<CalculatorView> {
               if (dialogContext.mounted) {
                 Navigator.of(dialogContext).pop();
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Calculation saved.')),
+                  SnackBar(content: Text(l10n.calculationSaved)),
                 );
               }
             },
-            child: const Text('Save'),
+            child: Text(l10n.save),
           ),
         ],
       ),
@@ -486,15 +486,16 @@ class _CalculatorViewState extends ConsumerState<CalculatorView> {
   }
 
   void _showSavedCalculations(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     showModalBottomSheet<void>(
       context: context,
       builder: (sheetContext) => Consumer(
         builder: (context, ref, _) {
           final saved = ref.watch(ledgerProvider).savedCalculations;
           if (saved.isEmpty) {
-            return const Padding(
-              padding: EdgeInsets.all(24),
-              child: Center(child: Text('No saved calculations yet.')),
+            return Padding(
+              padding: const EdgeInsets.all(24),
+              child: Center(child: Text(l10n.noSavedCalculations)),
             );
           }
           return ListView.builder(

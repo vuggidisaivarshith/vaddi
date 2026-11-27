@@ -19,7 +19,16 @@ enum PaymentAllocationRule {
   proportional,
 }
 
-/// Immutable record of a payment against a [LedgerEntry].
+/// Policy for handling payments that exceed total outstanding (principal + interest).
+enum OverpaymentPolicy {
+  /// Reject any payment exceeding total outstanding (default safe behavior).
+  reject,
+
+  /// Accept excess beyond total outstanding as an explicit advance credit.
+  allowAdvance,
+}
+
+/// Immutable record of a payment or reversal against a [LedgerEntry].
 class PaymentRecord {
   const PaymentRecord({
     required this.id,
@@ -30,9 +39,12 @@ class PaymentRecord {
     required this.allocationRule,
     required this.allocatedToInterest,
     required this.allocatedToPrincipal,
+    Decimal? advanceAmount,
+    this.isReversed = false,
+    this.reversesPaymentId,
     this.notes = '',
     required this.createdAt,
-  });
+  }) : _advanceAmount = advanceAmount;
 
   final String id;
   final String ledgerEntryId;
@@ -42,8 +54,34 @@ class PaymentRecord {
   final PaymentAllocationRule allocationRule;
   final Decimal allocatedToInterest;
   final Decimal allocatedToPrincipal;
+  final Decimal? _advanceAmount;
+  final bool isReversed;
+  final String? reversesPaymentId;
   final String notes;
   final DateTime createdAt;
+
+  Decimal get advanceAmount => _advanceAmount ?? Decimal.zero;
+
+  PaymentRecord copyWith({
+    bool? isReversed,
+    String? notes,
+  }) {
+    return PaymentRecord(
+      id: id,
+      ledgerEntryId: ledgerEntryId,
+      amount: amount,
+      paymentDate: paymentDate,
+      method: method,
+      allocationRule: allocationRule,
+      allocatedToInterest: allocatedToInterest,
+      allocatedToPrincipal: allocatedToPrincipal,
+      advanceAmount: _advanceAmount,
+      isReversed: isReversed ?? this.isReversed,
+      reversesPaymentId: reversesPaymentId,
+      notes: notes ?? this.notes,
+      createdAt: createdAt,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -54,6 +92,9 @@ class PaymentRecord {
         'allocationRule': allocationRule.name,
         'allocatedToInterest': allocatedToInterest.toString(),
         'allocatedToPrincipal': allocatedToPrincipal.toString(),
+        'advanceAmount': advanceAmount.toString(),
+        'isReversed': isReversed,
+        'reversesPaymentId': reversesPaymentId,
         'notes': notes,
         'createdAt': createdAt.toIso8601String(),
       };
@@ -69,6 +110,11 @@ class PaymentRecord {
         allocatedToInterest: Decimal.parse(json['allocatedToInterest'] as String),
         allocatedToPrincipal:
             Decimal.parse(json['allocatedToPrincipal'] as String),
+        advanceAmount: json['advanceAmount'] != null
+            ? Decimal.parse(json['advanceAmount'] as String)
+            : Decimal.zero,
+        isReversed: (json['isReversed'] as bool?) ?? false,
+        reversesPaymentId: json['reversesPaymentId'] as String?,
         notes: (json['notes'] as String?) ?? '',
         createdAt: DateTime.parse(json['createdAt'] as String),
       );
@@ -111,15 +157,19 @@ class AuditLogEntry {
       );
 }
 
-/// Result of allocating a payment amount between interest and principal.
+/// Result of allocating a payment amount between interest, principal, and optional advance.
 class PaymentAllocation {
   const PaymentAllocation({
     required this.toInterest,
     required this.toPrincipal,
-  });
+    Decimal? advanceAmount,
+  }) : _advanceAmount = advanceAmount;
 
   final Decimal toInterest;
   final Decimal toPrincipal;
+  final Decimal? _advanceAmount;
+
+  Decimal get advanceAmount => _advanceAmount ?? Decimal.zero;
 }
 
 /// Complete settlement snapshot for a [LedgerEntry] as of a given date.
@@ -132,8 +182,9 @@ class SettlementSummary {
     required this.remainingPrincipal,
     required this.remainingInterest,
     required this.finalSettlementAmount,
+    Decimal? advanceCredit,
     required this.asOfDate,
-  });
+  }) : _advanceCredit = advanceCredit;
 
   final Decimal originalPrincipal;
   final Decimal accruedInterest;
@@ -142,5 +193,8 @@ class SettlementSummary {
   final Decimal remainingPrincipal;
   final Decimal remainingInterest;
   final Decimal finalSettlementAmount;
+  final Decimal? _advanceCredit;
   final DateTime asOfDate;
+
+  Decimal get advanceCredit => _advanceCredit ?? Decimal.zero;
 }

@@ -291,6 +291,7 @@ class LedgerNotifier extends Notifier<LedgerState> {
     required DateTime paymentDate,
     required PaymentMethod method,
     required PaymentAllocationRule allocationRule,
+    OverpaymentPolicy overpaymentPolicy = OverpaymentPolicy.reject,
     String notes = '',
   }) async {
     final now = DateTime.now();
@@ -300,6 +301,7 @@ class LedgerNotifier extends Notifier<LedgerState> {
       remainingInterest: currentSummary.remainingInterest,
       remainingPrincipal: currentSummary.remainingPrincipal,
       rule: allocationRule,
+      overpaymentPolicy: overpaymentPolicy,
     );
 
     final payment = PaymentRecord(
@@ -311,25 +313,30 @@ class LedgerNotifier extends Notifier<LedgerState> {
       allocationRule: allocationRule,
       allocatedToInterest: allocation.toInterest,
       allocatedToPrincipal: allocation.toPrincipal,
+      advanceAmount: allocation.advanceAmount,
       notes: notes.trim(),
       createdAt: now,
     );
 
     final updatedPayments = [payment, ...state.payments];
 
-    // Check if entry is now fully settled.
-    final newRemainingPrincipal =
-        currentSummary.remainingPrincipal - allocation.toPrincipal;
-    final newRemainingInterest =
-        currentSummary.remainingInterest - allocation.toInterest;
-    final isNowSettled = newRemainingPrincipal <= Decimal.zero &&
-        newRemainingInterest <= Decimal.zero;
+    // Re-evaluate entry status as of today using event-based settlement.
+    final updatedEntrySummary = _settlementService.calculateSettlement(
+      entry: entry,
+      payments: updatedPayments
+          .where((p) => p.ledgerEntryId == entry.id)
+          .toList(),
+      asOfDate: now,
+    );
+    final isNowSettled =
+        updatedEntrySummary.finalSettlementAmount <= Decimal.zero;
 
     final updatedEntries = [
       for (final e in state.entries)
         e.id == entry.id
             ? e.copyWith(
-                status: isNowSettled ? LedgerStatus.settled : e.status,
+                status:
+                    isNowSettled ? LedgerStatus.settled : LedgerStatus.active,
                 updatedAt: now,
               )
             : e,
@@ -359,6 +366,71 @@ class LedgerNotifier extends Notifier<LedgerState> {
       _repo.saveAuditLogs(logs),
     ]);
     return payment;
+  }
+
+  Future<void> reversePayment(
+    String paymentId, {
+    String reason = 'Payment reversed',
+  }) async {
+    final target = state.payments.where((p) => p.id == paymentId).firstOrNull;
+    if (target == null || target.isReversed) return;
+
+    final now = DateTime.now();
+    final updatedPayments = [
+      for (final p in state.payments)
+        p.id == paymentId
+            ? p.copyWith(
+                isReversed: true,
+                notes: p.notes.isEmpty ? reason : '${p.notes} [Reversed: $reason]',
+              )
+            : p,
+    ];
+
+    final updatedEntries = <LedgerEntry>[];
+    for (final e in state.entries) {
+      if (e.id == target.ledgerEntryId) {
+        final summary = _settlementService.calculateSettlement(
+          entry: e,
+          payments: updatedPayments
+              .where((p) => p.ledgerEntryId == e.id)
+              .toList(),
+          asOfDate: now,
+        );
+        updatedEntries.add(
+          e.copyWith(
+            status: summary.finalSettlementAmount <= Decimal.zero
+                ? LedgerStatus.settled
+                : LedgerStatus.active,
+            updatedAt: now,
+          ),
+        );
+      } else {
+        updatedEntries.add(e);
+      }
+    }
+
+    final logs = [
+      AuditLogEntry(
+        id: _uuid.v4(),
+        entityType: 'payment',
+        entityId: paymentId,
+        action: 'reversed',
+        summary: 'Reversed payment ₹${target.amount}: $reason',
+        timestamp: now,
+      ),
+      ...state.auditLogs,
+    ];
+
+    state = state.copyWith(
+      payments: updatedPayments,
+      entries: updatedEntries,
+      auditLogs: logs,
+    );
+    await Future.wait([
+      _repo.savePayments(updatedPayments),
+      _repo.saveEntries(updatedEntries),
+      _repo.saveAuditLogs(logs),
+    ]);
   }
 
   Future<void> saveCalculation({
